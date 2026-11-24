@@ -168,6 +168,8 @@ nav {
 .appstore-badge { display: inline-flex; line-height: 0; border-radius: 8px; transition: transform .15s, opacity .15s; }
 .appstore-badge img { height: 54px; width: auto; display: block; }
 .appstore-badge:hover { transform: translateY(-2px); opacity: .9; text-decoration: none; }
+.appstore-badge + .appstore-badge { margin-left: 10px; }
+.badge-row .appstore-badge + .appstore-badge { margin-left: 0; }
 
 .badge-soon {
   background: rgba(240, 180, 41, 0.08);

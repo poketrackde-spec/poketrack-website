@@ -10,7 +10,7 @@ Aufruf:  python tools/kurzlinks.py   (danach committen und pushen)
 """
 from pathlib import Path
 
-PLAY_LIVE = False   # beim Play-Store-Start auf True setzen
+PLAY_LIVE = True    # beim Play-Store-Start auf True setzen
 
 KANAELE = ["instagram", "tiktok", "threads", "youtube", "facebook"]
 BACKEND = "https://poketrack-backend-production.up.railway.app"

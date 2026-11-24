@@ -515,7 +515,7 @@ FOOT = f"""{ad_rail(ADSENSE_SLOT_RIGHT, "right")}</div>
 <footer class="kf">
 <p>PokéTrack ist keine offizielle Pokémon-App und steht in keiner Verbindung zu Nintendo, The Pokémon Company International Inc., Creatures Inc. oder GAME FREAK inc. Alle Rechte an „Pokémon" gehören © 1995–2026 The Pokémon Company International Inc. / Nintendo / Creatures Inc. / GAME FREAK inc.</p>
 <p><a href="/karten/">Deutsche Sets</a> · <a href="/karten/englisch/">Englische Sets</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p>
-</footer></body></html>"""
+</footer><script src="/app-link.js" defer></script></body></html>"""
 
 
 def breadcrumb(items):
