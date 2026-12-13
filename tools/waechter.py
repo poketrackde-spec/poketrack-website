@@ -205,9 +205,15 @@ def pruefe_status(b: Befund, stand: dict):
         b.gut(f"Kein Massen-Abruf ({kurz} kurze Spitze(n) pro Minute gebremst, meist Nutzer mit großer Sammlung)"
               if kurz else "Kein Massen-Abruf")
     # Automatische Sperren (seit 13.11.2026): einmal melden, solange die Sperre laeuft
+    # Seit 13.12.2026: Ist die Sperre aelter als 24 h und kommt seitdem nichts
+    # mehr von der Adresse, nur noch als Info - sonst stand sie eine Woche lang
+    # jeden Tag als "Problem" in der Zusammenfassung.
     for g in sch.get("gesperrt") or []:
         seit = dt.datetime.fromisoformat(g["seit"]).astimezone(WIEN)
         bis = dt.datetime.fromisoformat(g["bis"]).astimezone(WIEN)
+        if not g.get("abgewiesen_seitdem") and jetzt() - seit > dt.timedelta(hours=24):
+            b.gut(f"Gesperrte Adresse {g['ip']} (bis {bis:%d.%m.}) ist ruhig")
+            continue
         b.problem(f"gesperrt_{g['ip']}", "warnung",
                   f"Adresse {g['ip']} automatisch gesperrt seit {seit:%d.%m. %H:%M} bis {bis:%d.%m.} "
                   f"({g['grund']}; seitdem {zahl_de(g.get('abgewiesen_seitdem', 0))} Anfragen abgewiesen).")
@@ -284,7 +290,7 @@ def pruefe_website(b: Befund):
     if fehler:
         b.problem("website", "alarm", "Website gestört: " + ", ".join(fehler))
     else:
-        b.gut("Website, Web-App und App-Links erreichbar")
+        b.gut("Website, Passwort-Seite und App-Links erreichbar")
 
     status, roh, _, kopf = holen(f"{BILDER}/delta-herrschaft.png", timeout=30)
     if status != 200 or not (kopf.get("Content-Type", "") or "").startswith("image"):
@@ -446,7 +452,7 @@ def grund_zusammenfassung(b: Befund, stand: dict, kanal: str, trocken=False):
         zeilen.append(f"🔎 Preis-Check: {zahl_de(b.info.get('preise_de_anzahl'))} deutsche Karten mit Preis, "
                       f"{b.info['preis_spruenge']} auffällige Sprünge")
     zeilen.append("")
-    zeilen.append("📊 Downloads, Einnahmen und Nutzer folgen vom Laptop, sobald er läuft.")
+    zeilen.append("📊 Downloads (iOS + Android), Einnahmen, Nutzer und Decodo folgen vom Laptop, sobald er läuft.")
     ntfy(kanal, f"☀️ PokéTrack – {WOCHENTAG[jz.weekday()]} {jz:%d.%m.}", "\n".join(zeilen), 3, ["sunny", "github"], trocken)
     stand["zusammenfassung"] = heute
 
