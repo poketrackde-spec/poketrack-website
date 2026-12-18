@@ -225,8 +225,7 @@ const EN_SET_ALIAS: Record<string, string> = {
 const NUR_MASTER: Record<string, string[]> = {
   // Die drei RGB-Mew - Sonderkarten ausserhalb der Setnummerierung.
   '30th Celebration': ['R/RGB', 'G/RGB', 'B/RGB'],
-  // Dieselben drei im deutschen Set (Katalog-Eintrag folgt mit 1.4.1).
-  '30 Jahre': ['R/RGB', 'G/RGB', 'B/RGB'],
+  // Deutsches Set: seit 13.12.2026 nur Grand Master (siehe NUR_GRAND).
 };
 
 /**
@@ -259,6 +258,8 @@ const NUR_GRAND: Record<string, string[]> = {
   'Furious Fists': ['55a'],
   'Flashfire': ['88a'],
   'Generationen': ['28a/83', '73a/83'],
+  // Die drei RGB-Mew im deutschen Set: nur Grand Master (User, Link-Excel 13.12.2026).
+  '30 Jahre': ['R/RGB', 'G/RGB', 'B/RGB'],
 };
 
 /** Gehoert NICHT zum normalen Set (Master- oder Grand-Master-Sonderkarte). */
