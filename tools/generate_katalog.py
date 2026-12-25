@@ -455,7 +455,15 @@ ADSENSE_SLOT_RIGHT = ""  # Ad-Unit-ID rechter Rail – erst NACH AdSense-Freigab
 
 
 def ad_head():
-    """AdSense-Loader fuer den <head> (nur wenn konfiguriert)."""
+    """AdSense fuer den <head>: ohne Anzeigenblock nur die Inhaberangabe.
+
+    Das Werbeskript selbst laedt erst, wenn es Anzeigen gibt (Slots gesetzt) -
+    und dann nur zusammen mit einer Einwilligungsabfrage. Bis 25.12.2026 lud es
+    auf jeder Seite mit, ohne Anzeige und ohne Einwilligung. Zum Bestaetigen der
+    Website reicht Google das Meta-Tag (bzw. die ads.txt).
+    """
+    if ADSENSE_CLIENT and not (ADSENSE_SLOT_LEFT or ADSENSE_SLOT_RIGHT):
+        return f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}" />'
     if ADSENSE_CLIENT:
         return ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                 f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
@@ -480,6 +488,21 @@ def ad_rail(slot_id, seite):
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>')
 
 
+# ── eBay-Partnerlink ────────────────────────────────────────────────────────
+# Dieselbe Kampagne wie in der App. Die Statistik trennt beide ueber die
+# Herkunftsdomain - die Links duerfen darum KEIN rel="noreferrer" tragen.
+# "web" vor der Kartennummer macht Website-Klicks zusaetzlich an der Kennung sichtbar.
+EPN_CAMPAIGN_ID = "5339177989"
+
+
+def ebay_link(name, nummer):
+    q = urllib.parse.urlencode({
+        "_nkw": f"{name} {nummer}".strip(), "_sacat": "183454",   # Sammelkarten: Einzelkarten
+        "mkevt": "1", "mkcid": "1", "mkrid": "707-53477-19255-0", "campid": EPN_CAMPAIGN_ID,
+        "toolid": "10001", "customid": "web" + re.sub(r"[^A-Za-z0-9]", "", nummer or "")[:60]})
+    return "https://www.ebay.de/sch/i.html?" + q
+
+
 # ── HTML-Bausteine ───────────────────────────────────────────────────────────
 def head(title, desc, canonical, og_image=None, noindex=False):
     # Ohne eigenes Bild das PokeTrack-Vorschaubild, damit Vorschauen und KI-Antworten unser Bild zeigen
@@ -501,7 +524,7 @@ def head(title, desc, canonical, og_image=None, noindex=False):
 <meta property="og:title" content="{e(title)}" />
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:locale" content="de_DE" />{og}
-<link rel="stylesheet" href="/karten/katalog.css?v=6" />{ad_head()}
+<link rel="stylesheet" href="/karten/katalog.css?v=7" />{ad_head()}
 <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
@@ -514,7 +537,7 @@ def head(title, desc, canonical, og_image=None, noindex=False):
 FOOT = f"""{ad_rail(ADSENSE_SLOT_RIGHT, "right")}</div>
 <footer class="kf">
 <p>PokéTrack ist keine offizielle Pokémon-App und steht in keiner Verbindung zu Nintendo, The Pokémon Company International Inc., Creatures Inc. oder GAME FREAK inc. Alle Rechte an „Pokémon" gehören © 1995–2026 The Pokémon Company International Inc. / Nintendo / Creatures Inc. / GAME FREAK inc.</p>
-<p><a href="/karten/">Deutsche Sets</a> · <a href="/karten/englisch/">Englische Sets</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p>
+<p><a href="/karten/">Deutsche Sets</a> · <a href="/karten/englisch/">Englische Sets</a> · <a href="/ueber-uns.html">Über uns</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a></p>
 </footer><script src="/app-link.js" defer></script></body></html>"""
 
 
@@ -789,6 +812,8 @@ def render_card(set_name, c, prev_c=None, next_c=None, set_reverse_types=None,
     </div>
     <p class="knote">{SP["notiz"]}</p>
     <a class="kappbtn" href="{APPSTORE}">In der PokéTrack-App öffnen →</a>
+    <a class="kebay" href="{e(ebay_link(name, "" if "?" in nummer else nummer))}" target="_blank" rel="sponsored noopener" referrerpolicy="origin">Angebote bei eBay ansehen ↗</a>
+    <p class="kebay-hinweis">Anzeige: Kaufst du über diesen eBay-Link, erhalten wir eine Provision. Für dich bleibt der Preis gleich.</p>
   </div>
 </div>
 {verlauf_block}
@@ -1115,6 +1140,10 @@ def artikel_bauen(sterne, reverse_daten, teuerste=(), set_daten=()):
         """12345 -> '12.345'"""
         return f"{n:,}".replace(",", ".")
 
+    # ── 1. Edition und Seltenheiten (25.12.2026) ─────────────────────────────
+    artikel_erste_edition(teuerste, stand, heute.isoformat())
+    artikel_seltenheiten(teuerste, set_daten, stand, heute.isoformat())
+
     # ── Teuerste Karten ─────────────────────────────────────────────────────
     if len(teuerste) < 500:
         print(f"  ⚠ Artikel Bestenliste uebersprungen: nur {len(teuerste)} Preise")
@@ -1317,6 +1346,110 @@ def artikel_bauen(sterne, reverse_daten, teuerste=(), set_daten=()):
         "RV_TOP_NAME": spitze["name"], "RV_TOP_SET": spitze["set"],
         "RV_TOP_NORMAL": euro(spitze["normal"]), "RV_TOP_REVERSE": euro(spitze["reverse"]),
         "RV_TOP_BILD": spitze["bild"],
+    })
+
+
+def _karten_tabelle(titel, kopf, zeilen):
+    return ('<div class="tabelle">\n<table>\n' f'<caption>{titel}</caption>\n<thead><tr>'
+            + "".join(f'<th{" class=" + chr(34) + "z" + chr(34) if rechts else ""}>{k}</th>' for k, rechts in kopf)
+            + f'</tr></thead>\n<tbody>{"".join(zeilen)}</tbody>\n</table>\n</div>')
+
+
+def _mini(d):
+    return (f'<span class="mini"><img src="{e(d["bild"])}" alt="{e(d["name"])} {e(d["nummer"])} aus {e(d["set"])}" '
+            f'loading="lazy" width="44" height="61"><a href="{e(d["url"])}">{e(d["name"])} {e(d["nummer"])}</a></span>')
+
+
+def _median(werte):
+    w = sorted(werte)
+    return w[len(w) // 2] if len(w) % 2 else (w[len(w) // 2 - 1] + w[len(w) // 2]) / 2
+
+
+def _faktor(x):
+    return f"{x:.1f}".replace(".0", "").replace(".", ",") if x < 20 else f"{x:.0f}"
+
+
+def artikel_erste_edition(karten, stand, iso):
+    """Aufschlag der 1. Edition: jede Karte gegen dieselbe Nummer ohne Stempel."""
+    je_set = {}
+    for d in karten:
+        je_set.setdefault(d["set"], {})[d["nummer"]] = d
+    paare, zeilen_set = [], []
+    for s, erste in je_set.items():
+        if not s.endswith(" 1. Edition"):
+            continue
+        normal = je_set.get(s[:-len(" 1. Edition")], {})
+        hier = [(d["preis"] / normal[n]["preis"], d, normal[n]) for n, d in erste.items() if n in normal]
+        if len(hier) >= 20:
+            paare += hier
+            zeilen_set.append((_median([x[0] for x in hier]), s, len(hier)))
+    if len(paare) < 200 or len(zeilen_set) < 4:
+        print(f"  ⚠ Artikel 1. Edition uebersprungen: nur {len(paare)} Paare")
+        return
+    zeilen_set.sort(reverse=True)
+    kurz = lambda s: s[:-len(" 1. Edition")]
+    t_sets = _karten_tabelle(f"Mittlerer Aufschlag der 1. Edition, Stand {stand}",
+        [("Set", 0), ("Verglichene Karten", 1), ("Mittlerer Aufschlag", 1)],
+        [f'<tr><td><a href="/karten/{slug(s)}/">{e(kurz(s))}</a></td><td class="z">{n}</td>'
+         f'<td class="z">{_faktor(m)}-fach</td></tr>' for m, s, n in zeilen_set])
+    kopf = [("Karte", 0), ("Set", 0), ("Unlimitiert", 1), ("1. Edition", 1), ("Faktor", 1)]
+    zeile = lambda x: (f'<tr><td>{_mini(x[1])}</td><td>{e(kurz(x[1]["set"]))}</td><td class="z">'
+                       f'<a href="{e(x[2]["url"])}">{euro(x[2]["preis"])}</a></td>'
+                       f'<td class="z">{euro(x[1]["preis"])}</td><td class="z">{_faktor(x[0])}</td></tr>')
+    top = sorted((x for x in paare if x[1]["preis"] >= 10), key=lambda x: -x[0])[:15]
+    teuer = sorted(paare, key=lambda x: -x[1]["preis"])[:10]
+    artikel_schreiben("erste-edition-aufschlag.html", {
+        "STAND": stand, "STAND_ISO": iso, "EE_PAARE": str(len(paare)), "EE_SETS": str(len(zeilen_set)),
+        "EE_MEDIAN": _faktor(_median([x[0] for x in paare])), "EE_BILD": teuer[0][1]["bild"],
+        "EE_TABELLE_SETS": t_sets,
+        "EE_TABELLE_TOP": _karten_tabelle("Größter Aufschlag der 1. Edition (ab 10 Euro)", kopf, [zeile(x) for x in top]),
+        "EE_TABELLE_TEUER": _karten_tabelle("Die zehn teuersten Karten der 1. Edition", kopf, [zeile(x) for x in teuer]),
+        "EE_MAX_SET": kurz(zeilen_set[0][1]), "EE_MAX_FAKTOR": _faktor(zeilen_set[0][0]),
+        "EE_MIN_SET": kurz(zeilen_set[-1][1]), "EE_MIN_FAKTOR": _faktor(zeilen_set[-1][0]),
+        "EE_BILLIGER": str(sum(1 for x in paare if x[0] < 1)),
+    })
+
+
+# Reihenfolge = aufsteigende Seltenheit; Namen wie im Katalog.
+SELTENHEITEN_MODERN = ["Common", "Uncommon", "Rare", "Double Rare", "Illustration Rare", "Ultra Rare",
+                       "Special Illustration Rare", "Hyper Rare", "Mega Hyper Rare"]
+
+
+def artikel_seltenheiten(karten, set_daten, stand, iso):
+    """Preise je Seltenheitsstufe in den Sets ab Karmesin & Purpur, ohne Promos."""
+    modern = {s["set"] for s in set_daten
+              if s["era"] in ("Karmesin & Purpur", "Mega Entwicklung") and "Promo" not in s["set"]}
+    je = {}
+    for d in karten:
+        if d["set"] in modern and d["seltenheit"] in SELTENHEITEN_MODERN:
+            je.setdefault(d["seltenheit"], []).append(d)
+    if any(len(je.get(k, [])) < 50 for k in ("Common", "Uncommon", "Double Rare", "Illustration Rare", "Special Illustration Rare")):
+        print("  ⚠ Artikel Seltenheiten uebersprungen: zu wenige Preise")
+        return
+    med = {k: _median([d["preis"] for d in v]) for k, v in je.items()}
+    spitze = {k: max(v, key=lambda d: d["preis"]) for k, v in je.items()}
+    tab = _karten_tabelle(f"Deutsche Karten nach Seltenheit, Stand {stand}",
+        [("Stufe", 0), ("Karten", 1), ("Median", 1), ("Teuerste Karte", 0), ("Preis", 1)],
+        [f'<tr><td>{e(k)}</td><td class="z">{len(je[k])}</td><td class="z">{euro(med[k])}</td>'
+         f'<td><a href="{e(spitze[k]["url"])}">{e(spitze[k]["name"])}</a></td>'
+         f'<td class="z">{euro(spitze[k]["preis"])}</td></tr>' for k in SELTENHEITEN_MODERN if k in je])
+    def rang(k, titel):
+        return _karten_tabelle(titel, [("Karte", 0), ("Set", 0), ("Preis", 1)],
+            [f'<tr><td>{_mini(d)}</td><td><a href="/karten/{slug(d["set"])}/">{e(d["set"])}</a></td>'
+             f'<td class="z">{euro(d["preis"])}</td></tr>' for d in sorted(je[k], key=lambda d: -d["preis"])[:10]])
+    sir, ir, dr = je["Special Illustration Rare"], je["Illustration Rare"], je["Double Rare"]
+    n = sum(len(v) for v in je.values())
+    artikel_schreiben("seltenheiten-preise.html", {
+        "STAND": stand, "STAND_ISO": iso, "SE_ANZAHL": f"{n:,}".replace(",", "."),
+        "SE_SETS": str(len({d["set"] for v in je.values() for d in v})), "SE_BILD": spitze["Special Illustration Rare"]["bild"],
+        "SE_TABELLE": tab, "SE_TABELLE_SIR": rang("Special Illustration Rare", "Die zehn teuersten Special Illustration Rares"),
+        "SE_TABELLE_IR": rang("Illustration Rare", "Die zehn teuersten Illustration Rares"),
+        "SE_DR": euro(med["Double Rare"]), "SE_SIR": euro(med["Special Illustration Rare"]),
+        "SE_C": euro(med["Common"]), "SE_U": euro(med["Uncommon"]),
+        "SE_FAKTOR": _faktor(med["Special Illustration Rare"] / med["Double Rare"]),
+        "SE_SIR_MIN": euro(min(d["preis"] for d in sir)), "SE_SIR_MAX": euro(max(d["preis"] for d in sir)),
+        "SE_IR_UNTER10": str(sum(1 for d in ir if d["preis"] < 10)), "SE_IR_ANZAHL": str(len(ir)),
+        "SE_DR_UNTER1": str(sum(1 for d in dr if d["preis"] < 1)), "SE_DR_ANZAHL": str(len(dr)),
     })
 
 

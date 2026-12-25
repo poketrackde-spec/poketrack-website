@@ -35,6 +35,8 @@ Stand: Oktober 2026. Die Zahlen unten werden bei jeder neuen App-Version aktuali
 
 - [PokéTrack Marktbericht 3. Quartal 2026](https://poketrack.de/magazin/marktbericht-q3-2026.html): Preisentwicklung von über 18.000 deutschen Karten Ende Juli bis Ende September 2026 – Index −4,7 %, neue Mega-Sets bis −21 %, Reverse im Mittel 7,4-mal so teuer wie die normale Karte. Erscheint vierteljährlich.
 
+- [1. Edition bei deutschen Karten](https://poketrack.de/magazin/erste-edition-aufschlag.html): Aufschlag der 1. Edition gegenüber der unlimitierten Auflage je Set, täglich neu berechnet
+- [Seltenheiten im Preisvergleich](https://poketrack.de/magazin/seltenheiten-preise.html): Medianpreise deutscher Karten je Seltenheitsstufe ab Karmesin & Purpur, täglich neu berechnet
 - [Die teuersten deutschen Pokémon-Karten](https://poketrack.de/magazin/teuerste-karten.html): Spitzenpreise am deutschen Markt, täglich neu berechnet
 - [Was kostet ein komplettes Pokémon-Set?](https://poketrack.de/magazin/set-komplettpreise.html): Summe aller Karten je deutschem Set
 - [Gold Stars der EX-Ära](https://poketrack.de/magazin/gold-stars-ex-aera.html): alle 22 deutschen Sternkarten mit Preisen
