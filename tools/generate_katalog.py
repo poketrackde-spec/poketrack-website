@@ -25,6 +25,7 @@
 # Alle drei Eingaben sind darum ueber Umgebungsvariablen ueberschreibbar.
 # ============================================================
 
+import hashlib
 import json
 import os
 import shutil
@@ -504,6 +505,12 @@ def ebay_link(name, nummer):
 
 
 # ── HTML-Bausteine ───────────────────────────────────────────────────────────
+def css_version():
+    """Kennung aus dem Inhalt: Cloudflare haelt jede Adresse 4 Stunden fest, eine von
+    Hand gezaehlte Nummer kann dort schon mit der alten Fassung liegen (25.12.2026)."""
+    return hashlib.sha1(CSS.encode("utf-8")).hexdigest()[:8]
+
+
 def head(title, desc, canonical, og_image=None, noindex=False):
     # Ohne eigenes Bild das PokeTrack-Vorschaubild, damit Vorschauen und KI-Antworten unser Bild zeigen
     og = (f'<meta property="og:image" content="{e(og_image or VORSCHAUBILD)}" />'
@@ -524,7 +531,7 @@ def head(title, desc, canonical, og_image=None, noindex=False):
 <meta property="og:title" content="{e(title)}" />
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:locale" content="de_DE" />{og}
-<link rel="stylesheet" href="/karten/katalog.css?v=8" />{ad_head()}
+<link rel="stylesheet" href="/karten/katalog.css?v={css_version()}" />{ad_head()}
 <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
