@@ -29,7 +29,9 @@ td:last-child,th:last-child{text-align:right}
   background:var(--dark);z-index:10}
 .rn-logo{font-weight:800;font-size:18px;color:var(--text)}
 .rn-logo span{color:var(--accent)}
-.rn-links{display:flex;gap:18px;font-size:14px;font-weight:600}
+.rn-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600}
+.rn-links a{color:var(--muted)}.rn-links a:hover{color:var(--text);text-decoration:none}
+.rn-links a.rn-app{background:var(--accent);color:var(--dark);font-weight:700;padding:8px 16px;border-radius:100px;white-space:nowrap}
 .rbrot{font-size:12px;color:var(--muted);margin-bottom:18px}
 .rbrot a{color:var(--muted)}
 .rf{border-top:1px solid var(--border);margin-top:56px;padding:24px 20px 40px;
@@ -65,7 +67,7 @@ td:last-child,th:last-child{text-align:right}
 </head>
 <body>
 <nav class="rn"><a href="/" class="rn-logo">Poké<span>Track</span></a>
-<div class="rn-links"><a href="/karten/">Katalog</a><a href="/magazin/">Magazin</a></div></nav>
+<div class="rn-links"><a href="/karten/">Katalog</a><a href="/magazin/">Magazin</a><a class="rn-app" href="https://apps.apple.com/de/app/id6790953375?pt=129170544&amp;ct=web-magazin&amp;mt=8">App laden</a></div></nav>
 <div class="wrap">
 <p class="rbrot"><a href="/">Startseite</a> › <a href="/magazin/">Magazin</a> › Gold Stars der EX-Ära</p>
 
@@ -87,7 +89,7 @@ td:last-child,th:last-child{text-align:right}
 
 <div class="gs-galerie">
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Rayquaza-Star-Deoxys.jpg" alt="Rayquaza ☆ 107/107 aus EX Deoxys"
+    <img src="https://images.poketrack.de/klein/Rayquaza-Star-Deoxys.webp" alt="Rayquaza ☆ 107/107 aus EX Deoxys"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-deoxys/107-rayquaza/">Rayquaza ☆</a></b><span>EX Deoxys · 107/107</span>
@@ -95,7 +97,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Latios-Star-Deoxys.jpg" alt="Latios ☆ 106/107 aus EX Deoxys"
+    <img src="https://images.poketrack.de/klein/Latios-Star-Deoxys.webp" alt="Latios ☆ 106/107 aus EX Deoxys"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-deoxys/106-latios/">Latios ☆</a></b><span>EX Deoxys · 106/107</span>
@@ -103,7 +105,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Charizard-Star-Dragon-Frontiers.jpg" alt="Glurak ☆ 100/101 aus EX Dragon Frontiers"
+    <img src="https://images.poketrack.de/klein/Charizard-Star-Dragon-Frontiers.webp" alt="Glurak ☆ 100/101 aus EX Dragon Frontiers"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-dragon-frontiers/100-glurak/">Glurak ☆</a></b><span>EX Dragon Frontiers · 100/101</span>
@@ -111,7 +113,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Groudon-Star-Delta-Species.jpg" alt="Groudon ☆ 111/113 aus EX Delta Species"
+    <img src="https://images.poketrack.de/klein/Groudon-Star-Delta-Species.webp" alt="Groudon ☆ 111/113 aus EX Delta Species"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-delta-species/111-groudon/">Groudon ☆</a></b><span>EX Delta Species · 111/113</span>
@@ -119,7 +121,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Pikachu-Star-Holon-Phantoms.jpg" alt="Pikachu ☆ 104/110 aus EX Holon Phantoms"
+    <img src="https://images.poketrack.de/klein/Pikachu-Star-Holon-Phantoms.webp" alt="Pikachu ☆ 104/110 aus EX Holon Phantoms"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-holo-phantoms/104-pikachu/">Pikachu ☆</a></b><span>EX Holon Phantoms · 104/110</span>
@@ -127,7 +129,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Kyogre-Star-Delta-Species.jpg" alt="Kyogre ☆ 112/113 aus EX Delta Species"
+    <img src="https://images.poketrack.de/klein/Kyogre-Star-Delta-Species.webp" alt="Kyogre ☆ 112/113 aus EX Delta Species"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-delta-species/112-kyogre/">Kyogre ☆</a></b><span>EX Delta Species · 112/113</span>
@@ -135,7 +137,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Gyarados-Star-Holon-Phantoms.jpg" alt="Garados ☆ 102/110 aus EX Holon Phantoms"
+    <img src="https://images.poketrack.de/klein/Gyarados-Star-Holon-Phantoms.webp" alt="Garados ☆ 102/110 aus EX Holon Phantoms"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-holo-phantoms/102-garados/">Garados ☆</a></b><span>EX Holon Phantoms · 102/110</span>
@@ -143,7 +145,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Mew-Star-Dragon-Frontiers.jpg" alt="Mew ☆ 101/101 aus EX Dragon Frontiers"
+    <img src="https://images.poketrack.de/klein/Mew-Star-Dragon-Frontiers.webp" alt="Mew ☆ 101/101 aus EX Dragon Frontiers"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-dragon-frontiers/101-mew/">Mew ☆</a></b><span>EX Dragon Frontiers · 101/101</span>
@@ -151,7 +153,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Mewtwo-Star-Holon-Phantoms.jpg" alt="Mewtu ☆ 103/110 aus EX Holon Phantoms"
+    <img src="https://images.poketrack.de/klein/Mewtwo-Star-Holon-Phantoms.webp" alt="Mewtu ☆ 103/110 aus EX Holon Phantoms"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-holo-phantoms/103-mewtu/">Mewtu ☆</a></b><span>EX Holon Phantoms · 103/110</span>
@@ -159,7 +161,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Alakazam-Star-Crystal-Guardians.jpg" alt="Simsala ☆ 99/100 aus EX Crystal Guardians"
+    <img src="https://images.poketrack.de/klein/Alakazam-Star-Crystal-Guardians.webp" alt="Simsala ☆ 99/100 aus EX Crystal Guardians"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-crystal-guardians/99-simsala/">Simsala ☆</a></b><span>EX Crystal Guardians · 99/100</span>
@@ -167,7 +169,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Latias-Star-Deoxys.jpg" alt="Latias ☆ 105/107 aus EX Deoxys"
+    <img src="https://images.poketrack.de/klein/Latias-Star-Deoxys.webp" alt="Latias ☆ 105/107 aus EX Deoxys"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-deoxys/105-latias/">Latias ☆</a></b><span>EX Deoxys · 105/107</span>
@@ -175,7 +177,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Entei-Star-Verborgene-Machte.jpg" alt="Entei ☆ 113/115 aus EX Verborgene Mächte"
+    <img src="https://images.poketrack.de/klein/Entei-Star-Verborgene-Machte.webp" alt="Entei ☆ 113/115 aus EX Verborgene Mächte"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-verborgene-maechte/113-entei/">Entei ☆</a></b><span>EX Verborgene Mächte · 113/115</span>
@@ -183,7 +185,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Regice-Star-Legend-Maker.jpg" alt="Regice ☆ 90/92 aus EX Legend Maker"
+    <img src="https://images.poketrack.de/klein/Regice-Star-Legend-Maker.webp" alt="Regice ☆ 90/92 aus EX Legend Maker"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-legend-maker/90-regice/">Regice ☆</a></b><span>EX Legend Maker · 90/92</span>
@@ -191,7 +193,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Jolteon-Star-Power-Keepers.jpg" alt="Blitza ☆ 101/108 aus EX Power Keepers"
+    <img src="https://images.poketrack.de/klein/Jolteon-Star-Power-Keepers.webp" alt="Blitza ☆ 101/108 aus EX Power Keepers"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-power-keepers/101-blitza/">Blitza ☆</a></b><span>EX Power Keepers · 101/108</span>
@@ -199,7 +201,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Raikou-Star-Verborgene-Machte.jpg" alt="Raikou ☆ 114/115 aus EX Verborgene Mächte"
+    <img src="https://images.poketrack.de/klein/Raikou-Star-Verborgene-Machte.webp" alt="Raikou ☆ 114/115 aus EX Verborgene Mächte"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-verborgene-maechte/114-raikou/">Raikou ☆</a></b><span>EX Verborgene Mächte · 114/115</span>
@@ -207,7 +209,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Suicune-Star-Verborgene-Machte.jpg" alt="Suicune ☆ 115/115 aus EX Verborgene Mächte"
+    <img src="https://images.poketrack.de/klein/Suicune-Star-Verborgene-Machte.webp" alt="Suicune ☆ 115/115 aus EX Verborgene Mächte"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-verborgene-maechte/115-suicune/">Suicune ☆</a></b><span>EX Verborgene Mächte · 115/115</span>
@@ -215,7 +217,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Registeel-Star-Legend-Maker.jpg" alt="Registeel ☆ 92/92 aus EX Legend Maker"
+    <img src="https://images.poketrack.de/klein/Registeel-Star-Legend-Maker.webp" alt="Registeel ☆ 92/92 aus EX Legend Maker"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-legend-maker/92-registeel/">Registeel ☆</a></b><span>EX Legend Maker · 92/92</span>
@@ -223,7 +225,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Celebi-Star-Crystal-Guardians.jpg" alt="Celebi ☆ 100/100 aus EX Crystal Guardians"
+    <img src="https://images.poketrack.de/klein/Celebi-Star-Crystal-Guardians.webp" alt="Celebi ☆ 100/100 aus EX Crystal Guardians"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-crystal-guardians/100-celebi/">Celebi ☆</a></b><span>EX Crystal Guardians · 100/100</span>
@@ -231,7 +233,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Flareon-Star-Power-Keepers.jpg" alt="Flamara ☆ 100/108 aus EX Power Keepers"
+    <img src="https://images.poketrack.de/klein/Flareon-Star-Power-Keepers.webp" alt="Flamara ☆ 100/108 aus EX Power Keepers"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-power-keepers/100-flamara/">Flamara ☆</a></b><span>EX Power Keepers · 100/108</span>
@@ -239,7 +241,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Regirock-Star-Legend-Maker.jpg" alt="Regirock ☆ 91/92 aus EX Legend Maker"
+    <img src="https://images.poketrack.de/klein/Regirock-Star-Legend-Maker.webp" alt="Regirock ☆ 91/92 aus EX Legend Maker"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-legend-maker/91-regirock/">Regirock ☆</a></b><span>EX Legend Maker · 91/92</span>
@@ -247,7 +249,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Metagross-Star-Delta-Species.jpg" alt="Metagross ☆ 113/113 aus EX Delta Species"
+    <img src="https://images.poketrack.de/klein/Metagross-Star-Delta-Species.webp" alt="Metagross ☆ 113/113 aus EX Delta Species"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-delta-species/113-metagross/">Metagross ☆</a></b><span>EX Delta Species · 113/113</span>
@@ -255,7 +257,7 @@ td:last-child,th:last-child{text-align:right}
     </figcaption>
   </figure>
   <figure class="gs-karte">
-    <img src="https://images.poketrack.de/Vaporeon-Star-Power-Keepers.jpg" alt="Aquana ☆ 102/108 aus EX Power Keepers"
+    <img src="https://images.poketrack.de/klein/Vaporeon-Star-Power-Keepers.webp" alt="Aquana ☆ 102/108 aus EX Power Keepers"
          loading="lazy" width="245" height="342">
     <figcaption>
       <b><a href="https://poketrack.de/karten/ex-power-keepers/102-aquana/">Aquana ☆</a></b><span>EX Power Keepers · 102/108</span>
@@ -308,5 +310,6 @@ Creatures Inc. / GAME FREAK inc.</p>
 <a href="/magazin/">Magazin</a> · <a href="/ueber-uns.html">Über uns</a> · <a href="/impressum.html">Impressum</a> ·
 <a href="/datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="/app-link.js" defer></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ Stand: Oktober 2026. Die Zahlen unten werden bei jeder neuen App-Version aktuali
 ## Fakten
 
 - Plattformen: iPhone und iPad (App Store, ab iOS 16.4). Android gibt es noch nicht. Der Karten-Katalog mit Preisen ist im Browser frei nutzbar.
-- Kataloge: 732 Sets mit rund 69.400 Karten. Davon 146 deutsche Sets (ca. 19.900 Karten), 186 englische (ca. 21.600) und 400 japanische (ca. 27.900).
+- Kataloge: 791 Sets mit rund 72.600 Karten. Davon 148 deutsche Sets (ca. 20.000 Karten), 188 englische (ca. 21.900) und 455 japanische (ca. 30.700).
 - Vintage: Basisset, Dschungel, Fossil, Team Rocket und die Neo-Sets gibt es zusätzlich als 1. Edition mit eigenen Preisen.
 - Preise: einmal täglich aktualisiert. Deutsche Karten: günstigstes deutsches Angebot in Near Mint. Englische und japanische Karten: US-Marktpreis, umgerechnet in Euro zum Tageskurs der EZB.
 - Reverse Holo: eigene Preise, getrennt von der normalen Karte, auch für Sonder-Reverse (Pokéball- und Masterball-Muster).
@@ -48,11 +48,15 @@ Wer PokéTrack mit einem Bild zeigen will, bitte diese verwenden. Andere Bilder 
 
 - [Vorschaubild](https://poketrack.de/bilder/poketrack-app-vorschau.png): Logo, Name und drei App-Screenshots, 1200 × 630
 - [Logo / App-Symbol](https://poketrack.de/logo.png): gelbe Karte mit Preiskurve auf dunkelblauem Grund, 512 × 512
-- [Screenshot Startseite](https://poketrack.de/bilder/app/start.webp): Gesamtwert der Sammlung, Gewinn, wertvollste Karten
-- [Screenshot Scanner](https://poketrack.de/bilder/app/scanner.webp): erkannte Karte mit Treffern
-- [Screenshot Sets](https://poketrack.de/bilder/app/sets.webp): Set-Übersicht mit Umschalter Deutsch, Englisch, Japanisch
-- [Screenshot Sammlung](https://poketrack.de/bilder/app/sammlung.webp): Sammlung nach Sets mit Gesamtwert
-- [Screenshot Statistik](https://poketrack.de/bilder/app/statistik.webp): Wochenrückblick und Wertentwicklung
+- [Screenshot Gesamtwert und Ziel-Set auf einen Blick](https://poketrack.de/bilder/app/startseite.webp): Startseite mit Gesamtwert der Sammlung, Gewinn und Ziel-Set
+- [Screenshot Karte scannen, sofort erkannt](https://poketrack.de/bilder/app/karten-scanner.webp): Scanner: Foto einer Glurak-Karte, darüber die erkannten Treffer
+- [Screenshot Preisverlauf für jede Karte](https://poketrack.de/bilder/app/preisverlauf.webp): Kartenseite von Nachtara-ex mit Preis und Preisverlauf
+- [Screenshot Deine Sammlung, nach Sets geordnet](https://poketrack.de/bilder/app/meine-sammlung.webp): Sammlung nach Sets geordnet, mit Gesamtwert und Gewinn
+- [Screenshot Jedes Set, Karte für Karte](https://poketrack.de/bilder/app/set-fortschritt.webp): Set Pokémon 151 mit Fortschritt und allen Karten
+- [Screenshot Pokédex mit allen 1.025 Pokémon](https://poketrack.de/bilder/app/pokedex.webp): Pokédex mit gefangenen und fehlenden Pokémon
+- [Screenshot Booster-Tagebuch: hat es sich gelohnt?](https://poketrack.de/bilder/app/booster-tagebuch.webp): Booster-Tagebuch mit Kosten und Wert der Pulls je Set
+- [Screenshot Auch gegradete Karten (Slabs)](https://poketrack.de/bilder/app/slabs.webp): Gegradete Karte mit Firma, Note und aktuellem Wert hinzufügen
+- [Screenshot Wertentwicklung und Wochenrückblick](https://poketrack.de/bilder/app/wertentwicklung.webp): Statistik mit Übersicht, Gewinn und Wertentwicklung
 
 ## Rechtliches
 

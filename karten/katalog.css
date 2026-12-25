@@ -22,6 +22,8 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kcnav-empty{flex:1}
 .kcnav-link{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:border-color .15s}
 .kcnav-link:hover{border-color:var(--accent);text-decoration:none}
+.kcnav-link{gap:8px}.kcnav-link span{overflow:hidden;text-overflow:ellipsis;min-width:0}.kcnav-link small{color:var(--muted);font-size:12px;flex:none}.kcnav-link b{color:var(--accent);flex:none}
+@media(max-width:560px){.kcnav-link small{display:none}}
 .kcnav-prev{justify-content:flex-start}
 .kcnav-next{justify-content:flex-end;text-align:right}
 .kh1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px}
@@ -46,8 +48,9 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kset:hover{border-color:var(--accent);transform:translateY(-3px);text-decoration:none;transition:.15s}
 .kset-logo{height:72px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .kset-logo img{max-height:72px;max-width:92%;object-fit:contain}
+@media(max-width:560px){.ksetgrid{grid-template-columns:repeat(2,1fr);gap:10px}.kset{padding:14px 8px 12px}.kset-logo{height:56px;margin-bottom:8px}.kset-logo img{max-height:56px}}
 .kset-fallback{font-weight:800;color:var(--text);font-size:16px;line-height:1.2}
-.kset-meta{font-size:12px;color:var(--muted);font-weight:600;line-height:1.35}
+.kset-meta{font-size:13px;color:var(--text);font-weight:700;line-height:1.3}.kset-meta small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
 /* Set-Seite: Karten-Grid */
 .kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 @media(max-width:700px){.kgrid{grid-template-columns:repeat(3,1fr);gap:12px}}
@@ -57,6 +60,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .ktile img{width:100%;height:auto;border-radius:6px}
 .kt-noimg{width:100%;aspect-ratio:5/7;background:var(--border);border-radius:6px}
 .kt-name{font-size:12px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.25}.kt-num{font-size:11px;color:var(--muted)}
+.kt-preis{font-size:13px;font-weight:800;color:var(--accent);margin-top:3px;font-variant-numeric:tabular-nums}
 .kmore{margin-top:40px}.kmore h2{font-size:20px;font-weight:800;margin-bottom:16px}
 /* Karten-Detail */
 .kcard{display:flex;gap:28px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
@@ -75,7 +79,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kappbtn{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;padding:12px 20px;border-radius:12px}
 .kappbtn:hover{text-decoration:none;opacity:.9}
 .kaktion{display:flex;flex-wrap:wrap;gap:10px}
-.kaktion a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;text-align:center}
+.kaktion a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border-radius:12px;font-size:15px;font-weight:700;text-align:center}
 .kebay{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text)}
 .kebay span{color:var(--muted);font-size:13px}
 .kebay:hover{text-decoration:none;border-color:var(--accent)}
@@ -124,6 +128,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kp-hint{color:var(--muted);font-size:12px;font-weight:400;margin-left:4px}
 .kintro p{color:var(--muted);font-size:14px}.kintro p+p{margin-top:10px}
 .kintro h2{font-size:18px;margin-bottom:10px;color:var(--text)}
-.ksprachen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.ksprachen a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;text-decoration:none}.ksprachen a.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.kanders{margin-top:12px;font-size:14px;color:var(--muted)}.kanders a{font-weight:700}
+.ksprachen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 30px}.ksprachen a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;text-decoration:none}.ksprachen a.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.kgrid{margin-top:28px}.kmore .kgrid{margin-top:0}
+.kanders{margin-top:16px;font-size:14px;color:var(--muted)}.kanders a{font-weight:700}
 @media(max-width:560px){.kcard-img{flex-basis:100%}.kfakten dl{grid-template-columns:1fr;gap:2px 0}.kfakten dd{margin-bottom:8px}.kv-zahlen{grid-template-columns:repeat(2,1fr)}}

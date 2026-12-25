@@ -4,14 +4,15 @@
     <loc>https://poketrack.de/</loc>
     <image:image><image:loc>https://poketrack.de/bilder/poketrack-app-vorschau.png</image:loc></image:image>
     <image:image><image:loc>https://poketrack.de/logo.png</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/start.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/scanner.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/sets.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/vintage.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/set.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/sammlung.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/statistik.webp</image:loc></image:image>
-    <image:image><image:loc>https://poketrack.de/bilder/app/wunsch.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/startseite.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/karten-scanner.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/preisverlauf.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/meine-sammlung.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/set-fortschritt.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/pokedex.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/booster-tagebuch.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/slabs.webp</image:loc></image:image>
+    <image:image><image:loc>https://poketrack.de/bilder/app/wertentwicklung.webp</image:loc></image:image>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>

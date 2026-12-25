@@ -38,13 +38,13 @@ def main():
     d.text((72, 455), "Deutsche Marktpreise · Reverse Holo · Preisverlauf", font=ImageFont.truetype(FONT_N, 24), fill=LEISE)
     # Akzent-Pille
     f = ImageFont.truetype(FONT, 24)
-    txt = "Kostenlos für iPhone & iPad"
+    txt = "Kostenlos für iPhone & Android"
     w = d.textlength(txt, font=f)
     d.rounded_rectangle((70, 520, 70 + w + 44, 568), 24, fill=AKZENT)
     d.text((92, 527), txt, font=f, fill=DUNKEL)
 
     # drei Screenshots, leicht gestaffelt
-    for i, (name, x, y) in enumerate([("statistik", 650, 95), ("scanner", 930, 55), ("start", 790, 75)]):
+    for i, (name, x, y) in enumerate([("preisverlauf", 650, 95), ("karten-scanner", 930, 55), ("startseite", 790, 75)]):
         s = Image.open(os.path.join(WURZEL, "bilder", "app", name + ".webp")).convert("RGBA")
         s = s.resize((236, int(236 * s.height / s.width)), Image.LANCZOS)
         s = abgerundet(s, 26)

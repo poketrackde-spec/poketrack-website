@@ -505,6 +505,12 @@ def ebay_link(name, nummer):
 
 
 # ── HTML-Bausteine ───────────────────────────────────────────────────────────
+def klein(c):
+    """Kleine Fassung (rund 80 KB) fuer Listen - das grosse Bild hat bis zu 1,3 MB,
+    eine Set-Seite kam damit auf ueber 100 MB (25.12.2026)."""
+    return c.get("bild_klein_url") or c.get("bild_url") or ""
+
+
 def css_version():
     """Kennung aus dem Inhalt: Cloudflare haelt jede Adresse 4 Stunden fest, eine von
     Hand gezaehlte Nummer kann dort schon mit der alten Fassung liegen (25.12.2026)."""
@@ -680,7 +686,7 @@ def render_card(set_name, c, prev_c=None, next_c=None, set_reverse_types=None,
     if more:
         mtiles = ""
         for sn, cc in more[:MORE_LIMIT]:
-            img2 = cc.get("bild_url") or ""
+            img2 = klein(cc)
             it = (f'<img src="{e(img2)}" alt="{e(name)} – {e(sn)}" width="120" height="167" loading="lazy" />'
                   if img2 else '<div class="kt-noimg"></div>')
             mtiles += (f'<a class="ktile" href="{e(card_url(sn, cc))}">{it}'
@@ -792,11 +798,11 @@ def render_card(set_name, c, prev_c=None, next_c=None, set_reverse_types=None,
     def _cnav(cc, direction):
         if not cc:
             return '<span class="kcnav-empty"></span>'
-        arrow_l = "‹ " if direction == "prev" else ""
-        arrow_r = " ›" if direction == "next" else ""
+        arrow_l = "<b>‹</b>" if direction == "prev" else ""
+        arrow_r = "<b>›</b>" if direction == "next" else ""
         return (f'<a class="kcnav-link kcnav-{direction}" rel="{direction}" '
-                f'href="{e(card_url(set_name, cc))}">{arrow_l}{e(cc["name"])} '
-                f'{e(fmt_num(cc["nummer"], set_name))}{arrow_r}</a>')
+                f'href="{e(card_url(set_name, cc))}">{arrow_l}<span>{e(cc["name"])}</span> '
+                f'<small>{e(fmt_num(cc["nummer"], set_name))}</small>{arrow_r}</a>')
     card_nav = (f'<nav class="kcnav" aria-label="Karten-Navigation">'
                 f'{_cnav(prev_c, "prev")}{_cnav(next_c, "next")}</nav>')
 
@@ -833,7 +839,7 @@ def render_card(set_name, c, prev_c=None, next_c=None, set_reverse_types=None,
 {FOOT}"""
 
 
-def render_set(set_name, cards, total=None, priced=0, reverse_total=None, reverse_priced=0):
+def render_set(set_name, cards, total=None, priced=0, reverse_total=None, reverse_priced=0, prices=None):
     canonical = BASE + f"{kpfad()}/{slug(set_name)}/"
     zusatz_titel = " (englisch)" if SP["code"] == "en" else ""
     title = f"{set_name}{zusatz_titel} – alle Karten & Preise | PokéTrack"
@@ -864,18 +870,20 @@ def render_set(set_name, cards, total=None, priced=0, reverse_total=None, revers
             f'<span class="ktotal-note">Summe der Preise ({SP["quelle"]}) '
             f'von {priced} der {len(cards)} Karten</span></div>')
     tiles = ""
-    for c in cards:
-        img = c.get("bild_url") or ""
+    for i, c in enumerate(cards):
+        p = prices[i] if prices else None
+        img = klein(c)
         it = (f'<img src="{e(img)}" alt="{e(c["name"])}" width="120" height="167" loading="lazy" />'
               if img else '<div class="kt-noimg"></div>')
         tiles += (f'<a class="ktile" href="{e(card_url(set_name, c))}">{it}'
                   f'<span class="kt-name">{e(c["name"])}</span>'
-                  f'<span class="kt-num">{e(fmt_num(c["nummer"], set_name))}</span></a>')
+                  f'<span class="kt-num">{e(fmt_num(c["nummer"], set_name))}</span>'
+                  f'<span class="kt-preis">{euro(p) if p else "–"}</span></a>')
     for k in KOEDER.get(set_name, []):
         tiles += (f'<a class="ktile" href="{e(card_url(set_name, k))}" style="display:none" '
                   f'aria-hidden="true" tabindex="-1" rel="nofollow"><div class="kt-noimg"></div>'
                   f'<span class="kt-name">{e(k["name"])}</span>'
-                  f'<span class="kt-num">{e(fmt_num(k["nummer"], set_name))}</span></a>')
+                  f'<span class="kt-num">{e(fmt_num(k["nummer"], set_name))}</span><span class="kt-preis">–</span></a>')
     # Kurzer Einordnungstext aus den Daten des Sets - kein Fuelltext, sondern das,
     # was ein Sammler wissen will: Umfang, Seltenheitsverteilung, Reverse, Wert.
     selten = {}
@@ -893,7 +901,7 @@ def render_set(set_name, cards, total=None, priced=0, reverse_total=None, revers
         saetze.append(f"Von {n_rev} Karten existiert zusätzlich eine Reverse-Holo-Variante, "
                       f"die separat bepreist wird.")
     if priced:
-        saetze.append(f"Für {priced} der {len(cards)} Karten liegt ein aktueller "
+        saetze.append(f"Für {priced} der {len(cards)} Karten liegt ein "
                       f"{SP['preis_wort']} vor; die Summe ergibt {euro(total)}.")
     intro = ('<section class="kintro"><h2>Über dieses Set</h2><p>'
              + " ".join(saetze) + f"</p><p>Alle Preise sind {SP['quelle_satz']} und werden "
@@ -944,10 +952,10 @@ def render_index(sets_items, set_meta, era_order):
             logo = _meta(set_meta, set_name).get("logo")
             if logo:
                 inner = f'<img src="{e(logo)}" alt="{e(set_name)} Logo" loading="lazy" />'
-                meta_line = f"{e(set_name)} · {len(cards)} Karten"
+                meta_line = f"{e(set_name)}<small>{len(cards)} Karten</small>"
             else:
                 inner = f'<span class="kset-fallback">{e(set_name)}</span>'
-                meta_line = f"{len(cards)} Karten"
+                meta_line = f"<small>{len(cards)} Karten</small>"
             tiles += (f'<a class="kset" href="{kpfad()}/{slug(set_name)}/">'
                       f'<div class="kset-logo">{inner}</div>'
                       f'<span class="kset-meta">{meta_line}</span></a>')
@@ -991,8 +999,8 @@ Sammlung verwalten und ihren Wert verfolgen kannst. Englische Karten findest du 
 <h1 class="kh1">{"Englische Pokémon-Karten" if SP["code"] == "en" else "Pokémon-Karten-Katalog"} {SP["flag"]}</h1>
 <p class="ksub">Alle {len(sets_items)} {SP["sets_wort"]} Sets mit aktuellen Preisen ({SP["quelle"]}) — nach Ära sortiert wie in der App.</p>
 <p class="ksprachen"><a href="/karten/"{' class="aktiv"' if SP["code"] == "de" else ""}>{FLAG_DE} Deutsch</a><a href="/karten/englisch/"{' class="aktiv"' if SP["code"] == "en" else ""}>{FLAG_EN} Englisch</a></p>
-{intro}
 {sections}
+{intro}
 </main>
 {FOOT}"""
 
@@ -1021,6 +1029,8 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kcnav-empty{flex:1}
 .kcnav-link{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:border-color .15s}
 .kcnav-link:hover{border-color:var(--accent);text-decoration:none}
+.kcnav-link{gap:8px}.kcnav-link span{overflow:hidden;text-overflow:ellipsis;min-width:0}.kcnav-link small{color:var(--muted);font-size:12px;flex:none}.kcnav-link b{color:var(--accent);flex:none}
+@media(max-width:560px){.kcnav-link small{display:none}}
 .kcnav-prev{justify-content:flex-start}
 .kcnav-next{justify-content:flex-end;text-align:right}
 .kh1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px}
@@ -1045,8 +1055,9 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kset:hover{border-color:var(--accent);transform:translateY(-3px);text-decoration:none;transition:.15s}
 .kset-logo{height:72px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .kset-logo img{max-height:72px;max-width:92%;object-fit:contain}
+@media(max-width:560px){.ksetgrid{grid-template-columns:repeat(2,1fr);gap:10px}.kset{padding:14px 8px 12px}.kset-logo{height:56px;margin-bottom:8px}.kset-logo img{max-height:56px}}
 .kset-fallback{font-weight:800;color:var(--text);font-size:16px;line-height:1.2}
-.kset-meta{font-size:12px;color:var(--muted);font-weight:600;line-height:1.35}
+.kset-meta{font-size:13px;color:var(--text);font-weight:700;line-height:1.3}.kset-meta small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
 /* Set-Seite: Karten-Grid */
 .kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 @media(max-width:700px){.kgrid{grid-template-columns:repeat(3,1fr);gap:12px}}
@@ -1056,6 +1067,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .ktile img{width:100%;height:auto;border-radius:6px}
 .kt-noimg{width:100%;aspect-ratio:5/7;background:var(--border);border-radius:6px}
 .kt-name{font-size:12px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.25}.kt-num{font-size:11px;color:var(--muted)}
+.kt-preis{font-size:13px;font-weight:800;color:var(--accent);margin-top:3px;font-variant-numeric:tabular-nums}
 .kmore{margin-top:40px}.kmore h2{font-size:20px;font-weight:800;margin-bottom:16px}
 /* Karten-Detail */
 .kcard{display:flex;gap:28px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
@@ -1074,7 +1086,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kappbtn{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;padding:12px 20px;border-radius:12px}
 .kappbtn:hover{text-decoration:none;opacity:.9}
 .kaktion{display:flex;flex-wrap:wrap;gap:10px}
-.kaktion a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;text-align:center}
+.kaktion a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 10px;border-radius:12px;font-size:15px;font-weight:700;text-align:center}
 .kebay{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text)}
 .kebay span{color:var(--muted);font-size:13px}
 .kebay:hover{text-decoration:none;border-color:var(--accent)}
@@ -1123,8 +1135,9 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kp-hint{color:var(--muted);font-size:12px;font-weight:400;margin-left:4px}
 .kintro p{color:var(--muted);font-size:14px}.kintro p+p{margin-top:10px}
 .kintro h2{font-size:18px;margin-bottom:10px;color:var(--text)}
-.ksprachen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.ksprachen a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;text-decoration:none}.ksprachen a.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.kanders{margin-top:12px;font-size:14px;color:var(--muted)}.kanders a{font-weight:700}
+.ksprachen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 30px}.ksprachen a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;text-decoration:none}.ksprachen a.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.kgrid{margin-top:28px}.kmore .kgrid{margin-top:0}
+.kanders{margin-top:16px;font-size:14px;color:var(--muted)}.kanders a{font-weight:700}
 @media(max-width:560px){.kcard-img{flex-basis:100%}.kfakten dl{grid-template-columns:1fr;gap:2px 0}.kfakten dd{margin-bottom:8px}.kv-zahlen{grid-template-columns:repeat(2,1fr)}}
 """
 
@@ -1166,7 +1179,7 @@ def artikel_bauen(sterne, reverse_daten, teuerste=(), set_daten=()):
         rang = sorted(teuerste, key=lambda d: -d["preis"])
         zeilen = "".join(
             f'<tr><td class="z">{i}</td>'
-            f'<td><span class="mini"><img src="{e(d["bild"])}" alt="{e(d["name"])} '
+            f'<td><span class="mini"><img src="{e(d.get("klein") or d["bild"])}" alt="{e(d["name"])} '
             f'{e(d["nummer"])} aus {e(d["set"])}" loading="lazy" width="44" height="61">'
             f'<a href="{e(d["url"])}">{e(d["name"])} {e(d["nummer"])}</a></span></td>'
             f'<td><a href="/karten/{slug(d["set"])}/">{e(d["set"])}</a></td>'
@@ -1259,7 +1272,7 @@ def artikel_bauen(sterne, reverse_daten, teuerste=(), set_daten=()):
         sortiert = sorted(sterne, key=lambda s: -(s["preis"] or 0))
         karten = "\n".join(
             f'  <figure class="gs-karte">\n'
-            f'    <img src="{e(s["bild"])}" alt="{e(s["name"])} ☆ {e(s["nummer"])} aus {e(s["set"])}"'
+            f'    <img src="{e(s.get("klein") or s["bild"])}" alt="{e(s["name"])} ☆ {e(s["nummer"])} aus {e(s["set"])}"'
             f' loading="lazy" width="245" height="342">\n'
             f'    <figcaption>\n'
             f'      <b><a href="{e(s["url"])}">{e(s["name"])} ☆</a></b>\n'
@@ -1321,7 +1334,7 @@ def artikel_bauen(sterne, reverse_daten, teuerste=(), set_daten=()):
         key=lambda d: -(d["reverse"] / d["normal"]))
     top = mit_verhaeltnis[:8]
     zeilen = "".join(
-        f'<tr><td><span class="mini"><img src="{e(d["bild"])}" alt="{e(d["name"])} '
+        f'<tr><td><span class="mini"><img src="{e(d.get("klein") or d["bild"])}" alt="{e(d["name"])} '
         f'{e(d["nummer"])} aus {e(d["set"])}" loading="lazy" width="44" height="61">'
         f'<a href="{e(d["url"])}">{e(d["name"])} {e(d["nummer"])}</a></span></td>'
         f'<td>{e(d["set"])}</td><td class="z">{euro(d["normal"])}</td>'
@@ -1371,7 +1384,7 @@ def _karten_tabelle(titel, kopf, zeilen):
 
 
 def _mini(d):
-    return (f'<span class="mini"><img src="{e(d["bild"])}" alt="{e(d["name"])} {e(d["nummer"])} aus {e(d["set"])}" '
+    return (f'<span class="mini"><img src="{e(d.get("klein") or d["bild"])}" alt="{e(d["name"])} {e(d["nummer"])} aus {e(d["set"])}" '
             f'loading="lazy" width="44" height="61"><a href="{e(d["url"])}">{e(d["name"])} {e(d["nummer"])}</a></span>')
 
 
@@ -1620,7 +1633,7 @@ def bauen(db, set_meta, era_order, only_set=None):
             if not p:
                 continue
             eintrag = {"set": set_name, "nummer": c["nummer"], "name": c["name"],
-                       "bild": c.get("bild_url") or "", "preis": p,
+                       "bild": c.get("bild_url") or "", "klein": klein(c), "preis": p,
                        "seltenheit": c.get("seltenheit") or "",
                        "url": BASE + card_url(set_name, c)}
             artikel_teuerste.append(eintrag)
@@ -1641,17 +1654,17 @@ def bauen(db, set_meta, era_order, only_set=None):
                 if "Star" in (c.get("seltenheit") or ""):
                     artikel_sterne.append({
                         "set": anzeige, "nummer": c["nummer"], "name": c["name"],
-                        "bild": c.get("bild_url") or "", "url": u, "preis": p})
+                        "bild": c.get("bild_url") or "", "klein": klein(c), "url": u, "preis": p})
                 rp = (c.get("variant_preise") or {}).get("reverse") or {}
                 if isinstance(rp.get("preis"), (int, float)):
                     artikel_reverse.append({
                         "set": anzeige, "nummer": c["nummer"], "name": c["name"],
-                        "bild": c.get("bild_url") or "", "url": u,
+                        "bild": c.get("bild_url") or "", "klein": klein(c), "url": u,
                         "reverse": rp["preis"], "normal": p,
                         "angebote": rp.get("angebote")})
 
         write(f"{SP['pfad']}/{slug(set_name)}/index.html",
-              render_set(set_name, cards, total, priced, reverse_total, reverse_priced))
+              render_set(set_name, cards, total, priced, reverse_total, reverse_priced, prices))
         urls.append(f"{BASE}{kpfad()}/{slug(set_name)}/")
         for i, c in enumerate(cards):
             prev_c = cards[i - 1] if i > 0 else None

@@ -480,3 +480,33 @@ footer {
 .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .faq details p { color: var(--text-muted); padding: 0 0 18px; line-height: 1.6; }
 .faq details a { color: var(--accent); }
+
+/* ── Überarbeitung 25.12.2026 ── */
+.screens { scroll-padding-left: 4px; }
+.screens-pfeile { display: none; }
+.ausserdem { margin: 28px auto 0; max-width: 760px; text-align: center; font-size: 14px; color: var(--text-muted); }
+.ausserdem strong { color: var(--text); }
+.disclaimer { margin: 40px auto; padding: 18px 24px; }
+@media (min-width: 601px) {
+  .screens { scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens-hinweis { display: none; }
+  .screens-pfeile { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
+  .screens-pfeile button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .screens-pfeile button:hover { border-color: var(--accent); color: var(--accent); }
+}
+@media (max-width: 600px) {
+  .features { padding: 56px 20px; }
+  .section-title { margin-bottom: 30px; }
+  .hero { padding: 40px 20px 44px; }
+  .hero h1 { font-size: 34px; }
+  .hero p { margin-bottom: 26px; font-size: 17px; }
+  .app-icon { width: 92px; height: 92px; border-radius: 22px; margin-bottom: 20px; }
+  .badge-row .appstore-badge img { height: 46px; }
+  .features-grid { gap: 10px; }
+  .feature-card { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 18px; }
+  .feature-icon { font-size: 26px; margin: 0; grid-row: 1 / span 2; }
+  .mag-grid { grid-template-columns: 1fr; gap: 10px; }
+  .mag-card { padding: 16px; gap: 14px; }
+  .mag-card img { width: 64px; height: 89px; }
+}

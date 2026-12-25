@@ -29,7 +29,9 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .rn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--dark);z-index:10}
 .rn-logo{font-weight:800;font-size:18px;color:var(--text)}
 .rn-logo span{color:var(--accent)}
-.rn-links{display:flex;gap:18px;font-size:14px;font-weight:600}
+.rn-links{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600}
+.rn-links a{color:var(--muted)}.rn-links a:hover{color:var(--text);text-decoration:none}
+.rn-links a.rn-app{background:var(--accent);color:var(--dark);font-weight:700;padding:8px 16px;border-radius:100px;white-space:nowrap}
 .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
 .rbrot{font-size:12px;color:var(--muted);margin-bottom:18px}
 .rbrot a{color:var(--muted)}
@@ -58,7 +60,7 @@ td.z,th.z{text-align:right}
 </head>
 <body>
 <nav class="rn"><a href="/" class="rn-logo">Poké<span>Track</span></a>
-<div class="rn-links"><a href="/karten/">Katalog</a><a href="/magazin/">Magazin</a></div></nav>
+<div class="rn-links"><a href="/karten/">Katalog</a><a href="/magazin/">Magazin</a><a class="rn-app" href="https://apps.apple.com/de/app/id6790953375?pt=129170544&amp;ct=web-magazin&amp;mt=8">App laden</a></div></nav>
 <div class="wrap">
 <p class="rbrot"><a href="/">Startseite</a> › <a href="/magazin/">Magazin</a> › Was kostet ein komplettes Set</p>
 
@@ -128,5 +130,6 @@ Creatures Inc. / GAME FREAK inc.</p>
 <a href="/magazin/">Magazin</a> · <a href="/ueber-uns.html">Über uns</a> · <a href="/impressum.html">Impressum</a> ·
 <a href="/datenschutz.html">Datenschutz</a></p>
 </footer>
+<script src="/app-link.js" defer></script>
 </body>
 </html>
