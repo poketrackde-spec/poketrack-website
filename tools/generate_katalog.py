@@ -524,7 +524,7 @@ def head(title, desc, canonical, og_image=None, noindex=False):
 <meta property="og:title" content="{e(title)}" />
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:locale" content="de_DE" />{og}
-<link rel="stylesheet" href="/karten/katalog.css?v=7" />{ad_head()}
+<link rel="stylesheet" href="/karten/katalog.css?v=8" />{ad_head()}
 <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
@@ -811,9 +811,11 @@ def render_card(set_name, c, prev_c=None, next_c=None, set_reverse_types=None,
       {variant_rows}
     </div>
     <p class="knote">{SP["notiz"]}</p>
-    <a class="kappbtn" href="{APPSTORE}">In der PokéTrack-App öffnen →</a>
-    <a class="kebay" href="{e(ebay_link(name, "" if "?" in nummer else nummer))}" target="_blank" rel="sponsored noopener" referrerpolicy="origin">Angebote bei eBay ansehen ↗</a>
-    <p class="kebay-hinweis">Anzeige: Kaufst du über diesen eBay-Link, erhalten wir eine Provision. Für dich bleibt der Preis gleich.</p>
+    <div class="kaktion">
+      <a class="kappbtn" href="{APPSTORE}">In der App öffnen</a>
+      <a class="kebay" href="{e(ebay_link(name, "" if "?" in nummer else nummer))}" target="_blank" rel="sponsored noopener" referrerpolicy="origin">Bei eBay suchen<span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="kebay-hinweis">eBay-Link ist eine Anzeige: Bei einem Kauf erhalten wir eine Provision.</p>
   </div>
 </div>
 {verlauf_block}
@@ -1064,6 +1066,12 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .knote{font-size:12px;color:var(--muted);margin-bottom:18px}
 .kappbtn{display:inline-block;background:var(--accent);color:var(--dark);font-weight:700;padding:12px 20px;border-radius:12px}
 .kappbtn:hover{text-decoration:none;opacity:.9}
+.kaktion{display:flex;flex-wrap:wrap;gap:10px}
+.kaktion a{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;text-align:center}
+.kebay{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text)}
+.kebay span{color:var(--muted);font-size:13px}
+.kebay:hover{text-decoration:none;border-color:var(--accent)}
+.kebay-hinweis{color:var(--muted);opacity:.8;font-size:10.5px;line-height:1.4;margin-top:8px}
 .kf{border-top:1px solid var(--border);padding:30px 20px;text-align:center;max-width:800px;margin:0 auto;color:var(--muted);font-size:12px}
 .kf p{margin-bottom:8px}.kf a{color:var(--muted)}
 /* Preisverlauf + Faktenblock */
