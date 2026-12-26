@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://poketrack.de/bilder/poketrack-app-vorschau.png" />
   <meta name="twitter:image:alt" content="PokéTrack App für Pokémon-Karten: Logo und Screenshots von Startseite, Scanner und Statistik" />
 
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -187,16 +187,18 @@
 </section>
 
 <!-- KATALOG-CTA-BALKEN -->
-<a class="katalog-cta" href="/karten/">
+<div class="katalog-cta">
   <div class="katalog-cta-inner">
-    <span class="katalog-cta-icon">🗂️</span>
     <span class="katalog-cta-text">
-      <strong>Karten-Katalog durchstöbern</strong>
-      <span>Rund 41.900 deutsche und englische Karten mit tagesaktuellen Preisen und Preisverlauf — direkt im Browser, ohne App</span>
+      <strong>Was ist deine Karte wert?</strong>
+      <span>Rund 41.900 deutsche und englische Karten mit tagesaktuellen Preisen und Preisverlauf – direkt im Browser. <a href="/karten/">Zum Katalog →</a></span>
     </span>
-    <span class="katalog-cta-btn">Zum Katalog →</span>
+    <form class="katalog-suche" action="/karten/" role="search">
+      <input type="search" name="q" placeholder="z. B. Glurak 4/102" aria-label="Karte suchen" autocomplete="off" required />
+      <button type="submit">Suchen</button>
+    </form>
   </div>
-</a>
+</div>
 
 <!-- STATS -->
 <div class="stats-bar" id="zahlen">

@@ -71,16 +71,19 @@ nav {
 .nav-links a.nav-katalog:hover { background: var(--accent-dark); color: var(--primary-dark); }
 
 /* ── KATALOG-CTA-BALKEN ── */
-.katalog-cta { display: block; background: linear-gradient(90deg, rgba(240,180,41,.14), rgba(240,180,41,.05)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background .15s; }
-.katalog-cta:hover { background: linear-gradient(90deg, rgba(240,180,41,.22), rgba(240,180,41,.09)); text-decoration: none; }
-.katalog-cta-inner { max-width: 1000px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 18px; }
-.katalog-cta-icon { font-size: 32px; flex-shrink: 0; line-height: 1; }
+.katalog-cta { display: block; background: linear-gradient(90deg, rgba(240,180,41,.14), rgba(240,180,41,.05)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.katalog-cta-inner { max-width: 1000px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 28px; }
 .katalog-cta-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .katalog-cta-text strong { color: var(--text); font-size: 17px; font-weight: 800; }
 .katalog-cta-text span { color: var(--text-muted); font-size: 14px; }
-.katalog-cta-btn { flex-shrink: 0; background: var(--accent); color: var(--primary-dark); font-weight: 700; font-size: 14px; padding: 11px 22px; border-radius: 100px; white-space: nowrap; }
-.katalog-cta:hover .katalog-cta-btn { background: var(--accent-dark); }
-@media (max-width: 640px) { .katalog-cta-inner { flex-direction: column; text-align: center; gap: 10px; padding: 18px 20px; } .katalog-cta-text { align-items: center; } }
+.katalog-cta-text a { font-weight: 700; white-space: nowrap; }
+.katalog-suche { flex: 0 1 380px; display: flex; gap: 8px; min-width: 0; }
+.katalog-suche input { flex: 1; min-width: 0; height: 46px; padding: 0 18px; border-radius: 100px; border: 1px solid var(--border); background: var(--primary-dark); color: var(--text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+.katalog-suche input::placeholder { color: var(--text-muted); }
+.katalog-suche input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240,180,41,.18); }
+.katalog-suche button { flex-shrink: 0; height: 46px; padding: 0 22px; border: 0; border-radius: 100px; background: var(--accent); color: var(--primary-dark); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.katalog-suche button:hover { background: var(--accent-dark); }
+@media (max-width: 640px) { .katalog-cta-inner { flex-direction: column; text-align: center; gap: 10px; padding: 18px 20px; } .katalog-cta-text { align-items: center; } .katalog-suche { flex: none; width: 100%; } }
 
 /* ── HERO ── */
 .hero {

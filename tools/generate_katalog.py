@@ -61,7 +61,7 @@ def load_set_meta():
         else:
             tm = re.search(r"logo:\s*TCG\('([^']*)'\)", body)  # TCG('id') -> volle URL
             if tm:
-                logo = f"https://images.pokemontcg.io/{tm.group(1)}/logo.png"
+                logo = f"https://images.poketrack.de/logos/{tm.group(1)}.webp"
         rt_m = re.search(r"reverseTypes:\s*\[([^\]]*)\]", body)
         rtypes = re.findall(r"'([^']+)'", rt_m.group(1)) if rt_m else None
         meta[key] = {"era": era_m.group(1) if era_m else "Weitere Sets",
@@ -232,6 +232,7 @@ SPRACHEN = {
         "notiz": "Preise sind die günstigsten deutschen Angebote im Zustand Near Mint und dienen als Orientierung.",
         "fakt_label": "Günstigstes Angebot", "fakt_zusatz": "(Near Mint, deutsch)",
         "preis_wort": "aktueller Preis",
+        "such_beispiel": "Karte suchen, z. B. Glurak 4/102",
     },
     "en": {
         "code": "en", "pfad": "karten/englisch", "flag": FLAG_EN,
@@ -242,6 +243,7 @@ SPRACHEN = {
         "notiz": "Preise sind TCGplayer-Marktpreise für englische Karten, täglich zum EZB-Kurs in Euro umgerechnet, und dienen als Orientierung.",
         "fakt_label": "Marktpreis", "fakt_zusatz": "(TCGplayer, in € umgerechnet)",
         "preis_wort": "Marktpreis",
+        "such_beispiel": "Karte suchen, z. B. Charizard 4/102",
     },
 }
 SP = SPRACHEN["de"]
@@ -517,6 +519,36 @@ def css_version():
     return hashlib.sha1(CSS.encode("utf-8")).hexdigest()[:8]
 
 
+def suche_version():
+    """Wie css_version(): neue Adresse, sobald sich suche.js aendert (Cloudflare haelt .js 4 h)."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "suche.js"), encoding="utf-8") as f:
+        return hashlib.sha1(f.read().encode()).hexdigest()[:8]
+
+
+BILDSERVER = "https://images.poketrack.de/"
+
+
+def suchindex(db, set_meta):
+    """Index fuer suche.js: [[Set, Pfadteil, Logo, [[Name, Nummer, Pfadteil, Bild], ...]], ...].
+
+    Ohne Preise und ohne die Lockvogel-Karten (KOEDER) - die stehen gar nicht in db.
+    Bild ohne Server und Endung, das spart rund ein Drittel."""
+    aus = []
+    for sn, cards in db["sets"].items():
+        zeilen = []
+        for c in cards:
+            bild = klein(c) or ""
+            if bild.startswith(BILDSERVER) and bild.endswith(".webp"):
+                bild = bild[len(BILDSERVER):-5]
+            zeilen.append([c["name"], fmt_num(c["nummer"], sn), c["_url"].strip("/").split("/")[-1], bild])
+        aus.append([sn, slug(sn), _meta(set_meta, sn).get("logo") or "", zeilen])
+    return json.dumps(aus, ensure_ascii=False, separators=(",", ":"))
+
+
+LUPE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" '
+        'stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>')
+
+
 def head(title, desc, canonical, og_image=None, noindex=False):
     # Ohne eigenes Bild das PokeTrack-Vorschaubild, damit Vorschauen und KI-Antworten unser Bild zeigen
     og = (f'<meta property="og:image" content="{e(og_image or VORSCHAUBILD)}" />'
@@ -542,7 +574,7 @@ def head(title, desc, canonical, og_image=None, noindex=False):
 </head>
 <body>
 <nav class="kn"><a href="/" class="kn-logo">Poké<span>Track</span></a>
-<div class="kn-links"><a href="/karten/">Deutsch</a><a href="/karten/englisch/">Englisch</a><a href="/magazin/">Magazin</a><a href="{APPSTORE}" class="kn-cta">App laden</a></div></nav>
+<div class="kn-links"><a class="kn-suche" href="{kpfad()}/#suche" aria-label="Karte suchen">{LUPE}</a><a class="kn-m" href="{kpfad()}/">Katalog</a><a class="kn-s" href="/karten/">Deutsch</a><a class="kn-s" href="/karten/englisch/">Englisch</a><a href="/magazin/">Magazin</a><a href="{APPSTORE}" class="kn-cta">App laden</a></div></nav>
 <div class="kpage">{ad_rail(ADSENSE_SLOT_LEFT, "left")}
 """
 
@@ -999,9 +1031,17 @@ Sammlung verwalten und ihren Wert verfolgen kannst. Englische Karten findest du 
 <h1 class="kh1">{"Englische Pokémon-Karten" if SP["code"] == "en" else "Pokémon-Karten-Katalog"} {SP["flag"]}</h1>
 <p class="ksub">Alle {len(sets_items)} {SP["sets_wort"]} Sets mit aktuellen Preisen ({SP["quelle"]}) — nach Ära sortiert wie in der App.</p>
 <p class="ksprachen"><a href="/karten/"{' class="aktiv"' if SP["code"] == "de" else ""}>{FLAG_DE} Deutsch</a><a href="/karten/englisch/"{' class="aktiv"' if SP["code"] == "en" else ""}>{FLAG_EN} Englisch</a></p>
+<form class="ksuche" id="ksuche" role="search" action="{kpfad()}/" data-sprache="{SP["code"]}">
+{LUPE}<input id="ksuche-feld" name="q" type="search" placeholder="{SP["such_beispiel"]}" aria-label="Karte oder Set suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+</form>
+<p class="ksuche-info" id="ksuche-info" aria-live="polite" hidden></p>
+<div id="ksuche-treffer" hidden></div>
+<div id="kinhalt">
 {sections}
 {intro}
+</div>
 </main>
+<script src="/suche.js?v={suche_version()}" defer></script>
 {FOOT}"""
 
 
@@ -1136,6 +1176,15 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .kintro p{color:var(--muted);font-size:14px}.kintro p+p{margin-top:10px}
 .kintro h2{font-size:18px;margin-bottom:10px;color:var(--text)}
 .ksprachen{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 30px}.ksprachen a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:14px;text-decoration:none}.ksprachen a.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ksuche{position:relative;display:flex;align-items:center;margin:0 0 30px}.ksuche svg{position:absolute;left:18px;color:var(--muted);pointer-events:none}
+.ksuche input{width:100%;height:52px;padding:0 18px 0 48px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.ksuche input::placeholder{color:var(--muted)}.ksuche input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,180,41,.18)}
+.ksuche-info{color:var(--muted);font-size:14px;margin:-14px 0 16px}#ksuche-treffer .kgrid{margin-top:16px}
+.kt-set{display:block;color:var(--muted);font-size:11px;line-height:1.3;margin-top:4px}
+.ksuche-fuss{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:center;margin-top:28px;font-size:14px;font-weight:600}
+.ksuche-fuss button{font:inherit;font-weight:700;color:var(--dark);background:var(--accent);border:0;border-radius:100px;padding:10px 22px;cursor:pointer}
+.kn-suche{display:flex;padding:6px}.kn-suche:hover{color:var(--text)}.kn-links .kn-m{display:none}
+@media(max-width:480px){.kn-links .kn-s{display:none}.kn-links .kn-m{display:inline}}
 .kgrid{margin-top:28px}.kmore .kgrid{margin-top:0}
 .kanders{margin-top:16px;font-size:14px;color:var(--muted)}.kanders a{font-weight:700}
 @media(max-width:560px){.kcard-img{flex-basis:100%}.kfakten dl{grid-template-columns:1fr;gap:2px 0}.kfakten dd{margin-bottom:8px}.kv-zahlen{grid-template-columns:repeat(2,1fr)}}
@@ -1590,6 +1639,7 @@ def bauen(db, set_meta, era_order, only_set=None):
         sets = [(n, c) for n, c in sets if n == only_set]
 
     write(f"{SP['pfad']}/index.html", render_index(list(db["sets"].items()), set_meta, era_order))
+    write(f"{SP['pfad']}/suche.json", suchindex(db, set_meta))
 
     urls = [f"{BASE}{kpfad()}/"]
     preis_je_url = {}

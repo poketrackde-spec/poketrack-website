@@ -1,8 +1,8 @@
 // Era groupings and logo URLs for German Pokémon sets.
-// Logos from pokemontcg.io (English equivalents).
+// Logos auf images.poketrack.de/logos (scraper/logos_spiegeln.py), seit 26.12.2026 nicht mehr von pokemontcg.io.
 // Era order matches pokemonkarte.de cycles.
 
-const TCG = (id: string) => `https://images.pokemontcg.io/${id}/logo.png`;
+const TCG = (id: string) => `https://images.poketrack.de/logos/${id}.webp`;
 
 export interface SetMeta {
   era: string;
