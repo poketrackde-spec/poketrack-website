@@ -1,21 +1,21 @@
 # PokéTrack
 
-> PokéTrack ist eine kostenlose App für iPhone und iPad, mit der man Pokémon-Sammelkarten auf Deutsch, Englisch und Japanisch erfasst, scannt und bewertet. Deutsche Karten haben deutsche Marktpreise (günstigstes deutsches Angebot in Near Mint), getrennte Preise für Reverse Holos und einen Preisverlauf. Entwickelt von Daniel Bruck in Wien, Österreich. Keine offizielle Pokémon-App.
+> PokéTrack ist eine kostenlose App für iPhone, iPad und Android, mit der man Pokémon-Sammelkarten auf Deutsch, Englisch und Japanisch erfasst, scannt und bewertet. Deutsche Karten haben deutsche Marktpreise (günstigstes deutsches Angebot in Near Mint), getrennte Preise für Reverse Holos und einen Preisverlauf. Entwickelt von Daniel Bruck in Wien, Österreich. Keine offizielle Pokémon-App.
 
-Stand: Oktober 2026. Die Zahlen unten werden bei jeder neuen App-Version aktualisiert.
+Die Katalog- und Produktzahlen unten werden täglich aktualisiert.
 
 ## Fakten
 
-- Plattformen: iPhone und iPad (App Store, ab iOS 16.4). Android gibt es noch nicht. Der Karten-Katalog mit Preisen ist im Browser frei nutzbar.
+- Plattformen: iPhone und iPad (App Store, ab iOS 16.4) sowie Android (Google Play). Der Karten-Katalog mit Preisen ist im Browser frei nutzbar.
 - Kataloge: 791 Sets mit rund 72.600 Karten. Davon 148 deutsche Sets (ca. 20.000 Karten), 188 englische (ca. 21.900) und 455 japanische (ca. 30.700).
 - Vintage: Basisset, Dschungel, Fossil, Team Rocket und die Neo-Sets gibt es zusätzlich als 1. Edition mit eigenen Preisen.
 - Preise: einmal täglich aktualisiert. Deutsche Karten: günstigstes deutsches Angebot in Near Mint. Englische und japanische Karten: US-Marktpreis, umgerechnet in Euro zum Tageskurs der EZB.
 - Reverse Holo: eigene Preise, getrennt von der normalen Karte, auch für Sonder-Reverse (Pokéball- und Masterball-Muster).
 - Preisverlauf: Diagramm für jede Karte, von 7 Tagen bis zum gesamten Verlauf, umschaltbar zwischen Normal, Reverse und Sonder-Reverse.
-- Sealed-Produkte: rund 770 versiegelte Produkte (Displays, Top-Trainer-Boxen, Booster-Bundles, Tins, Mini-Tins) auf Deutsch und Englisch, mit Tagespreis, Preisverlauf und Sammlung mit Einkaufspreis.
+- Sealed-Produkte: rund 2.600 versiegelte Produkte (Displays, Top-Trainer-Boxen, Booster, Blister, Tins, Kollektionen, Decks und mehr) auf Deutsch und Englisch, mit Tagespreis, Preisverlauf und Sammlung mit Einkaufspreis.
 - Scanner: Kamera auf die Karte halten, die App erkennt Kartennummer und Set und schlägt die passende Karte vor.
 - Sammlung: mit Variante, Zustand, Anzahl und Einkaufspreis; Gesamtwert, Gewinn, Wunschliste, Doppelte, Set-Fortschritt (auch Master Set), Ziel-Set, Wochenrückblick am Sonntag.
-- Konto: optional. Ohne Anmeldung bleiben die Daten auf dem Gerät; mit kostenlosem Konto Sicherung und Abgleich zwischen iPhone und iPad. Export als CSV oder JSON.
+- Konto: optional. Ohne Anmeldung bleiben die Daten auf dem Gerät; mit kostenlosem Konto Sicherung und Abgleich zwischen iPhone, iPad und Android. Export als CSV oder JSON.
 - Sprache der App: Deutsch und Englisch.
 
 ## Kosten
@@ -26,6 +26,7 @@ Stand: Oktober 2026. Die Zahlen unten werden bei jeder neuen App-Version aktuali
 ## Links
 
 - [App im App Store](https://apps.apple.com/de/app/id6790953375): Download für iPhone und iPad
+- [App bei Google Play](https://play.google.com/store/apps/details?id=com.pokede.app): Download für Android
 - [Startseite](https://poketrack.de/): Funktionen, Screenshots, häufige Fragen
 - [Deutscher Karten-Katalog](https://poketrack.de/karten/): alle deutschen Sets und Karten mit Tagespreis und Preisverlauf, ohne App
 - [Englischer Karten-Katalog](https://poketrack.de/karten/englisch/): alle englischen Sets mit Marktpreisen in Euro

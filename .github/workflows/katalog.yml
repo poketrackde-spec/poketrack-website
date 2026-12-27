@@ -92,6 +92,13 @@ jobs:
           WERKZEUG_SCHLUESSEL: ${{ secrets.WERKZEUG_SCHLUESSEL }}
         run: python tools/generate_katalog.py
 
+      # Sets, Karten, Sealed und Scanner-Zahlen der Startseite (seit 27.12.2026).
+      # Scheitert der Abruf, bleiben die Zahlen aus dem Repo stehen.
+      - name: Zahlen der Startseite eintragen
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/startseite_zahlen.py
+
       - name: Ergebnis pruefen
         run: |
           seiten=$(find karten -name index.html | wc -l)
