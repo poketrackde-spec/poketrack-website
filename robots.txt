@@ -1,3 +1,25 @@
+# KI-Training (User 27.12.2026): GPTBot (OpenAI) und ClaudeBot (Anthropic) duerfen
+# lesen, die uebrigen Trainings-Crawler nicht. Suche und KI-Antworten
+# (Googlebot, bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot ...) sind frei.
+# Dazu in Cloudflare: AI Crawler and Agent access policies -> Training = Allow.
+User-agent: GPTBot
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Diffbot
+User-agent: omgili
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: GoogleOther
+User-agent: PetalBot
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow:
