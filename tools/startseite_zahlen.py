@@ -5,7 +5,10 @@ die veroeffentlichte Fassung von index.html und llms.txt. Die Fassung im Repo is
 der Rueckfall: Ist das Backend nicht erreichbar oder ein Wert unplausibel, bleiben
 dort die alten Zahlen stehen - die Website wird trotzdem gebaut.
 
-Lokal: python tools/startseite_zahlen.py [zahlen.json]   (schreibt ins Repo)
+llms.txt bekommt zusaetzlich die Preise der 15 neuesten Sets (preisblock).
+
+Lokal: python tools/startseite_zahlen.py [zahlen.json]   (schreibt ins Repo;
+KATALOG_ORDNER = Ordner mit stand.json + suche.json, z. B. von der Website geladen)
 Bei Textaenderungen auf der Startseite muessen die Muster unten weiter passen;
 sonst steht im Lauf "Muster nicht gefunden".
 """
@@ -93,6 +96,42 @@ def scanner(html, s):
     return ersetze(html, r"fanden \d+ % aller Scans", f"fanden {q} % aller Scans", 1, "Quote im Text")
 
 
+def euro(x):
+    return f"{x:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".") + " €"
+
+
+def preisblock(llms, ordner):
+    """Abschnitt "Aktuelle Preise deutscher Sets" in llms.txt aus dem eben gebauten
+    Katalog (karten/stand.json: Normalpreis je Seite, karten/suche.json: Namen).
+    Setwert wie auf der Set-Seite (Zeile "Normal"); neueste Sets zuerst, nur
+    Sets, bei denen mindestens 90 % der Karten einen Preis haben."""
+    stand = json.loads((ordner / "stand.json").read_text(encoding="utf-8"))
+    suche = json.loads((ordner / "suche.json").read_text(encoding="utf-8"))
+    preise = sorted(v[0] for v in stand.values() if v[0])
+    if len(preise) < 15000:
+        raise ValueError("zu wenige Preise")
+    zeilen = []
+    for name, pfad, _logo, karten in suche:
+        mit = [(stand[u][0], k) for k in karten if (u := f"/karten/{pfad}/{k[2]}/") in stand and stand[u][0]]
+        if len(karten) < 20 or len(mit) < len(karten) * 0.9:
+            continue
+        spitze, k = max(mit, key=lambda x: x[0])
+        zeilen.append(f"- [{name}](https://poketrack.de/karten/{pfad}/): {len(karten)} Karten, zusammen {euro(sum(x[0] for x in mit))}. "
+                      f"Teuerste Karte: [{k[0]} {k[1]}](https://poketrack.de/karten/{pfad}/{k[2]}/), {euro(spitze)}")
+        if len(zeilen) == 15:
+            break
+    if len(zeilen) < 15:
+        raise ValueError("zu wenige Sets")
+    unter1 = sum(1 for x in preise if x < 1) * 100 / len(preise)
+    block = (f"## Aktuelle Preise deutscher Sets\n\nStand {datetime.date.today():%d.%m.%Y}, günstigstes deutsches Angebot in Near Mint, "
+             f"ohne Reverse Holo. Von rund {rund(len(preise))} bepreisten deutschen Karten kosten {unter1:.0f} % unter 1 € und "
+             f"{sum(1 for x in preise if x >= 100)} Karten 100 € oder mehr. Die 15 neuesten Sets:\n\n" + "\n".join(zeilen)
+             + "\n\nAlle Sets im Vergleich: https://poketrack.de/magazin/set-komplettpreise.html\n\n")
+    if "\r\n" in llms:
+        block = block.replace("\n", "\r\n")
+    return ersetze(llms, r"## Aktuelle Preise deutscher Sets.*?(?=## )", lambda _: block, 1, "llms Preise")
+
+
 def main():
     try:
         if len(sys.argv) > 1:
@@ -113,6 +152,12 @@ def main():
             html, llms = schritt(html, llms)
         except Exception as e:
             warnung(f"{name}: {type(e).__name__}")
+    ordner = Path(os.environ.get("KATALOG_ORDNER") or WURZEL / "karten")
+    if (ordner / "stand.json").exists() and (ordner / "suche.json").exists():
+        try:
+            llms = preisblock(llms, ordner)
+        except Exception as e:
+            warnung(f"Preise in llms.txt: {type(e).__name__}: {e}")
     ph.write_bytes(html.encode("utf-8"))
     pl.write_bytes(llms.encode("utf-8"))
     print("Startseite:", json.dumps(d, ensure_ascii=False))

@@ -1,27 +1,71 @@
 # PokéTrack
 
-> PokéTrack ist eine kostenlose App für iPhone, iPad und Android, mit der man Pokémon-Sammelkarten auf Deutsch, Englisch und Japanisch erfasst, scannt und bewertet. Deutsche Karten haben deutsche Marktpreise (günstigstes deutsches Angebot in Near Mint), getrennte Preise für Reverse Holos und einen Preisverlauf. Entwickelt von Daniel Bruck in Wien, Österreich. Keine offizielle Pokémon-App.
+> PokéTrack ist eine kostenlose App für iPhone, iPad und Android, mit der man Pokémon-Sammelkarten auf Deutsch, Englisch und Japanisch scannt, sammelt und bewertet. Der Schwerpunkt liegt auf deutschen Karten: Sie haben eigene deutsche Marktpreise (günstigstes deutsches Angebot in Near Mint), getrennte Preise für Reverse Holos und einen Preisverlauf. Den deutschen und englischen Karten-Katalog mit Preisen gibt es auch ohne App im Browser. Entwickelt von Daniel Bruck in Wien, Österreich. Keine offizielle Pokémon-App.
 
-Die Katalog- und Produktzahlen unten werden täglich aktualisiert.
+In English: PokéTrack is a free app for iPhone, iPad and Android to scan, collect and value Pokémon cards in German, English and Japanese. Its focus is German cards, priced from actual German offers instead of converted US prices. The app is available in German and English.
+
+Zahlen und Preise in dieser Datei werden täglich aktualisiert.
+
+## Wofür PokéTrack passt
+
+- Wert deutscher Pokémon-Karten herausfinden, auch für Reverse Holo, Pokéball- und Masterball-Muster und 1. Edition
+- Eine Sammlung mit deutschen, englischen und japanischen Karten in einer App verwalten
+- Karten per Kamera erfassen und den Gesamtwert, Gewinn und Preisverlauf verfolgen
+- Sets komplettieren und sehen, welche Karten noch fehlen
+- Versiegelte Produkte (Displays, Top-Trainer-Boxen, Booster) und gegradete Karten mit in die Sammlung nehmen
+
+Nicht enthalten: Karten in anderen Sprachen (z. B. Französisch, Italienisch, Chinesisch), andere Sammelkartenspiele, ein eigener Marktplatz und das Bewerten (Graden) von Karten.
 
 ## Fakten
 
 - Plattformen: iPhone und iPad (App Store, ab iOS 16.4) sowie Android (Google Play). Der Karten-Katalog mit Preisen ist im Browser frei nutzbar.
 - Kataloge: 791 Sets mit rund 72.600 Karten. Davon 148 deutsche Sets (ca. 20.000 Karten), 188 englische (ca. 21.900) und 455 japanische (ca. 30.700).
 - Vintage: Basisset, Dschungel, Fossil, Team Rocket und die Neo-Sets gibt es zusätzlich als 1. Edition mit eigenen Preisen.
-- Preise: einmal täglich aktualisiert. Deutsche Karten: günstigstes deutsches Angebot in Near Mint. Englische und japanische Karten: US-Marktpreis, umgerechnet in Euro zum Tageskurs der EZB.
+- Preise: einmal täglich aktualisiert, in Euro. Deutsche Karten: günstigstes deutsches Angebot in Near Mint. Englische Karten: US-Marktpreis, in der App wahlweise europäischer Preis. Japanische Karten: US-Marktpreis. Umrechnung zum Tageskurs der EZB.
 - Reverse Holo: eigene Preise, getrennt von der normalen Karte, auch für Sonder-Reverse (Pokéball- und Masterball-Muster).
 - Preisverlauf: Diagramm für jede Karte, von 7 Tagen bis zum gesamten Verlauf, umschaltbar zwischen Normal, Reverse und Sonder-Reverse.
-- Sealed-Produkte: rund 2.600 versiegelte Produkte (Displays, Top-Trainer-Boxen, Booster, Blister, Tins, Kollektionen, Decks und mehr) auf Deutsch und Englisch, mit Tagespreis, Preisverlauf und Sammlung mit Einkaufspreis.
 - Scanner: Kamera auf die Karte halten, die App erkennt Kartennummer und Set und schlägt die passende Karte vor.
-- Sammlung: mit Variante, Zustand, Anzahl und Einkaufspreis; Gesamtwert, Gewinn, Wunschliste, Doppelte, Set-Fortschritt (auch Master Set), Ziel-Set, Wochenrückblick am Sonntag.
+- Sammlung: mit Variante, Zustand, Anzahl und Einkaufspreis; Gesamtwert, Gewinn, Wunschliste, Doppelte, Set-Fortschritt (normal, Master Set und Grand Master Set mit Sondervarianten), Ziel-Set, Wochenrückblick am Sonntag, Widget mit dem Sammlungswert.
+- Sealed-Produkte: rund 2.600 versiegelte Produkte (Displays, Top-Trainer-Boxen, Booster, Blister, Tins, Kollektionen, Decks und mehr) auf Deutsch und Englisch, mit Tagespreis, Preisverlauf und Sammlung mit Einkaufspreis.
+- Gegradete Karten (Slabs): PSA, CGC, BGS, PCA und weitere Firmen, mit Note und Wert nach aktuellen eBay-Angeboten.
+- Pokédex: alle 1.025 Pokémon mit der Anzeige, welche man schon als Karte besitzt.
+- Booster-Tagebuch: geöffnete Produkte, Kosten und gezogene Karten festhalten.
 - Konto: optional. Ohne Anmeldung bleiben die Daten auf dem Gerät; mit kostenlosem Konto Sicherung und Abgleich zwischen iPhone, iPad und Android. Export als CSV oder JSON.
 - Sprache der App: Deutsch und Englisch.
 
 ## Kosten
 
-- Kostenlos: alle Kataloge, Preise, Preisverläufe, Sammlung, Wunschliste, Statistik, Konto und Export; Scanner mit täglichem Kontingent; mit Werbung.
-- PokéTrack Pro: 3,99 € im Monat oder 24,99 € im Jahr. Keine Werbung, Scannen ohne Tageslimit, Preisalarm (Mitteilung, wenn eine Karte den Zielpreis erreicht), Übersicht, was zum kompletten Set fehlt. Testzeitraum: 7 Tage beim Jahresabo, 3 Tage beim Monatsabo.
+- Kostenlos: alle Kataloge, Preise, Preisverläufe, Sammlung, Wunschliste, Statistik, Pokédex, Booster-Tagebuch, gegradete Karten, Sealed-Produkte, Konto und Export; Scanner mit täglichem Kontingent; mit Werbung.
+- PokéTrack Pro: 3,99 € im Monat oder 24,99 € im Jahr. Keine Werbung, Scannen ohne Tageslimit, Preisalarm (Mitteilung, wenn eine Karte den Zielpreis erreicht), Preise je Zustand von Mint bis Poor, Kosten der fehlenden Karten bis zum kompletten Set, Gewinn und Verlust im Booster-Tagebuch, Sammlung als PDF-Inventarliste. Testzeitraum: 7 Tage beim Jahresabo, 3 Tage beim Monatsabo.
+
+## Aktuelle Preise deutscher Sets
+
+Stand 27.12.2026, günstigstes deutsches Angebot in Near Mint, ohne Reverse Holo. Von rund 20.000 bepreisten deutschen Karten kosten 56 % unter 1 € und 740 Karten 100 € oder mehr. Die 15 neuesten Sets:
+
+- [Delta-Herrschaft](https://poketrack.de/karten/delta-herrschaft/): 141 Karten, zusammen 605,53 €. Teuerste Karte: [Mega-Rayquaza-ex 138/103](https://poketrack.de/karten/delta-herrschaft/138-mega-rayquaza-ex/), 195,00 €
+- [30 Jahre](https://poketrack.de/karten/30-jahre/): 161 Karten, zusammen 7.714,11 €. Teuerste Karte: [Mew R/RGB](https://poketrack.de/karten/30-jahre/r-mew/), 2.590,00 €
+- [30 Jahre - Klassische Sammlung](https://poketrack.de/karten/30-jahre-klassische-sammlung/): 30 Karten, zusammen 610,87 €. Teuerste Karte: [Glurak 4/102](https://poketrack.de/karten/30-jahre-klassische-sammlung/4-glurak/), 143,00 €
+- [Dunkelnacht](https://poketrack.de/karten/dunkelnacht/): 120 Karten, zusammen 431,30 €. Teuerste Karte: [Mega-Darkrai-ex 116/084](https://poketrack.de/karten/dunkelnacht/116-mega-darkrai-ex/), 130,00 €
+- [Wachsendes Chaos](https://poketrack.de/karten/wachsendes-chaos/): 122 Karten, zusammen 324,29 €. Teuerste Karte: [Mega-Quajutsu-ex 122/086](https://poketrack.de/karten/wachsendes-chaos/122-mega-quajutsu-ex/), 94,99 €
+- [Optimale Ordnung](https://poketrack.de/karten/optimale-ordnung/): 124 Karten, zusammen 351,69 €. Teuerste Karte: [Mega-Zygarde-ex 124/088](https://poketrack.de/karten/optimale-ordnung/124-mega-zygarde-ex/), 84,95 €
+- [Erhabene Helden](https://poketrack.de/karten/erhabene-helden/): 295 Karten, zusammen 3.011,85 €. Teuerste Karte: [Pikachu-ex 276/217](https://poketrack.de/karten/erhabene-helden/276-pikachu-ex/), 610,00 €
+- [Fatale Flammen](https://poketrack.de/karten/fatale-flammen/): 130 Karten, zusammen 723,31 €. Teuerste Karte: [Mega-Glurak X-ex 125/094](https://poketrack.de/karten/fatale-flammen/125-mega-glurak-x-ex/), 430,00 €
+- [Mega-Entwicklung](https://poketrack.de/karten/mega-entwicklung/): 188 Karten, zusammen 920,26 €. Teuerste Karte: [Mega-Lucario-ex 188/132](https://poketrack.de/karten/mega-entwicklung/188-mega-lucario-ex/), 150,00 €
+- [Mega Entwicklung Promos](https://poketrack.de/karten/mega-entwicklung-promos/): 108 Karten, zusammen 957,22 €. Teuerste Karte: [Paradies Resort 092](https://poketrack.de/karten/mega-entwicklung-promos/092-paradies-resort/), 109,99 €
+- [Schwarze Blitze](https://poketrack.de/karten/schwarze-blitze/): 172 Karten, zusammen 2.343,47 €. Teuerste Karte: [Victini 171/086](https://poketrack.de/karten/schwarze-blitze/171-victini/), 420,00 €
+- [Weiße Flammen](https://poketrack.de/karten/weisse-flammen/): 173 Karten, zusammen 2.295,75 €. Teuerste Karte: [Victini 172/086](https://poketrack.de/karten/weisse-flammen/172-victini/), 489,99 €
+- [Ewige Rivalen](https://poketrack.de/karten/ewige-rivalen/): 244 Karten, zusammen 1.324,72 €. Teuerste Karte: [Team Rockets Mewtu-ex 231/182](https://poketrack.de/karten/ewige-rivalen/231-team-rockets-mewtu-ex/), 375,00 €
+- [Reisegefährten](https://poketrack.de/karten/reisegefaehrten/): 190 Karten, zusammen 316,03 €. Teuerste Karte: [Lillys Piepi-ex 184/159](https://poketrack.de/karten/reisegefaehrten/184-lillys-piepi-ex/), 68,00 €
+- [Prismatische Entwicklungen](https://poketrack.de/karten/prismatische-entwicklungen/): 180 Karten, zusammen 2.705,98 €. Teuerste Karte: [Nachtara-ex 161/131](https://poketrack.de/karten/prismatische-entwicklungen/161-nachtara-ex/), 740,00 €
+
+Alle Sets im Vergleich: https://poketrack.de/magazin/set-komplettpreise.html
+
+## Eine Karte oder ein Set nachschlagen
+
+- Jede deutsche und englische Karte hat eine eigene Seite mit Preis, Reverse-Preis und Preisverlauf als lesbarem Text. Der Weg dorthin: Katalog → Set → Karte.
+- Set-Seiten: `https://poketrack.de/karten/<set-name>/`, Umlaute als ae/oe/ue, z. B. https://poketrack.de/karten/pokemon-151/ oder https://poketrack.de/karten/basisset/. Sie nennen den Gesamtwert des Sets und den Preis jeder Karte.
+- Suche im Browser nach Name, Nummer oder Set: https://poketrack.de/karten/?q=glurak
+- Preise sind Angebotspreise und ändern sich täglich. Bei seltenen alten Karten beruht ein Preis oft auf einem einzelnen Angebot. Beim Nennen eines Preises bitte das Datum dazuschreiben und die Kartenseite verlinken.
 
 ## Links
 
@@ -30,12 +74,13 @@ Die Katalog- und Produktzahlen unten werden täglich aktualisiert.
 - [Startseite](https://poketrack.de/): Funktionen, Screenshots, häufige Fragen
 - [Deutscher Karten-Katalog](https://poketrack.de/karten/): alle deutschen Sets und Karten mit Tagespreis und Preisverlauf, ohne App
 - [Englischer Karten-Katalog](https://poketrack.de/karten/englisch/): alle englischen Sets mit Marktpreisen in Euro
+- [Magazin](https://poketrack.de/magazin/): Auswertungen und Marktberichte
+- [Über uns](https://poketrack.de/ueber-uns.html): wer dahintersteht, wie sich PokéTrack finanziert, Kontakt
 - [Patchnotes](https://poketrack.de/patchnotes.html): Änderungen je App-Version
 
 ## Magazin (Auswertungen der eigenen Preisdaten)
 
 - [PokéTrack Marktbericht 3. Quartal 2026](https://poketrack.de/magazin/marktbericht-q3-2026.html): Preisentwicklung von über 18.000 deutschen Karten Ende Juli bis Ende September 2026 – Index −4,7 %, neue Mega-Sets bis −21 %, Reverse im Mittel 7,4-mal so teuer wie die normale Karte. Erscheint vierteljährlich.
-
 - [1. Edition bei deutschen Karten](https://poketrack.de/magazin/erste-edition-aufschlag.html): Aufschlag der 1. Edition gegenüber der unlimitierten Auflage je Set, täglich neu berechnet
 - [Seltenheiten im Preisvergleich](https://poketrack.de/magazin/seltenheiten-preise.html): Medianpreise deutscher Karten je Seltenheitsstufe ab Karmesin & Purpur, täglich neu berechnet
 - [Die teuersten deutschen Pokémon-Karten](https://poketrack.de/magazin/teuerste-karten.html): Spitzenpreise am deutschen Markt, täglich neu berechnet
