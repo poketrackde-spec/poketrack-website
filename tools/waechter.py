@@ -155,6 +155,18 @@ def pruefe_status(b: Befund, stand: dict):
             grund = ("nicht mehr im Tarif der Preis-API enthalten" if not var.get("tarif")
                      else str(var.get("fehler") or f"nur {var.get('ok') or 0} Preise (normal über 10.000)"))
             b.problem("varianten_de", "warnung", f"Reverse-Preise vom Server: {grund}.")
+    # Hauptquelle der deutschen Preise seit 29.12.2026: laeuft von 01:00 bis ~07:00.
+    # Faellt sie aus, bleiben die Preise 2 Tage stehen, dann uebernimmt die Reserve.
+    pk = s.get("hauptquelle") or {}
+    if pk.get("schluessel") and stunde >= 9:
+        frisch = pk.get("tag") == jetzt().date().isoformat()
+        anteil = (pk.get("versorgt") or 0) / max(1, pk.get("positionen") or 0)
+        if str(pk.get("status", "")).startswith(("schluessel", "fehler")) or not frisch or anteil < 0.6:
+            grund = (f"heute noch nicht gelaufen (Stand: {pk.get('status')})" if not frisch and pk.get("status") != "fehler"
+                     else f"{pk.get('status')}, versorgt {zahl_de(pk.get('versorgt') or 0)} von {zahl_de(pk.get('positionen') or 0)}")
+            b.problem("hauptquelle", "warnung", f"Deutsche Preise der Hauptquelle: {grund}. Bis dahin gelten die letzten Preise.")
+        else:
+            b.gut(f"Deutsche Preise der Hauptquelle ({zahl_de(pk.get('versorgt') or 0)} versorgt)")
     # Immer mitzaehlen, damit die Zahl der Pruefungen nicht mit der Uhrzeit schwankt
     if not any(k.startswith(("preise_", "sync_")) for k in b.probleme):
         b.gut("Preise pünktlich (alle fälligen Sprachen gemessen)")
