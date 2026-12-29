@@ -149,6 +149,12 @@ def pruefe_status(b: Befund, stand: dict):
         sync = (s.get("letzte_syncs") or {}).get(sp) or {}
         if sync.get("status") == "fehler" and str(sync.get("zeit", "")).startswith(jetzt().date().isoformat()):
             b.problem(f"sync_{sp}", "alarm", f"Preis-Sync {name} abgestürzt: {str(sync.get('fehler') or sync.get('error'))[:160]}")
+        # Reverse/Pokéball & Co. holt der Server seit 29.12.2026 selbst (normal ~10.800)
+        var = sync.get("varianten")
+        if sp == "de" and var is not None and (var.get("fehler") or not var.get("tarif") or (var.get("ok") or 0) < 8000):
+            grund = ("nicht mehr im Tarif der Preis-API enthalten" if not var.get("tarif")
+                     else str(var.get("fehler") or f"nur {var.get('ok') or 0} Preise (normal über 10.000)"))
+            b.problem("varianten_de", "warnung", f"Reverse-Preise vom Server: {grund}.")
     # Immer mitzaehlen, damit die Zahl der Pruefungen nicht mit der Uhrzeit schwankt
     if not any(k.startswith(("preise_", "sync_")) for k in b.probleme):
         b.gut("Preise pünktlich (alle fälligen Sprachen gemessen)")
